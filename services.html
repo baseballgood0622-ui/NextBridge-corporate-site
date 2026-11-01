@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>サービス紹介 | NextBridge（ネクストブリッジ）</title>
+  <meta name="description" content="NextBridgeの3大AIソリューション「Bridge Core」「Bridge Brain」「Bridge Connect」のご紹介。企業の主要業務を横断して自律的に自動化し、セキュアな環境で持続的な成果を創出します。">
+  
+  <!-- Google Fonts: Zen Kaku Gothic Antique, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Kaku+Gothic+Antique:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ====================================================
+       1. 共通ヘッダー
+       ==================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo" aria-label="NextBridge トップページ">
+        <span class="logo-symbol">NB</span>
+        Next<span>Bridge</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="メインナビゲーション">
+        <ul class="nav-links">
+          <li><a href="index.html#top">ホーム</a></li>
+          <li><a href="services.html" style="color: var(--color-primary-light); font-weight: 700;">サービス紹介</a></li>
+          <li><a href="index.html#case-studies">導入事例</a></li>
+          <li><a href="company.html">会社概要</a></li>
+          <li><a href="recruit.html">採用情報</a></li>
+        </ul>
+        <div class="header-cta-group">
+          <a href="contact.html?type=download" class="btn btn-outline">資料ダウンロード</a>
+          <a href="contact.html" class="btn btn-primary">無料相談・お問い合わせ</a>
+        </div>
+      </nav>
+
+      <button class="hamburger-btn" type="button" aria-label="メニューを開く" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- モバイル用ナビゲーション -->
+  <div class="mobile-nav" aria-label="モバイルナビゲーション">
+    <div class="mobile-nav-inner">
+      <ul class="mobile-nav-links">
+        <li><a href="index.html#top">ホーム</a></li>
+        <li><a href="services.html">サービス紹介</a></li>
+        <li><a href="index.html#case-studies">導入事例</a></li>
+        <li><a href="company.html">会社概要</a></li>
+        <li><a href="recruit.html">採用情報</a></li>
+      </ul>
+      <div class="mobile-cta-group">
+        <a href="contact.html?type=download" class="btn btn-outline">サービス資料を請求する</a>
+        <a href="contact.html" class="btn btn-primary">AI導入について相談する</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ====================================================
+       ページヘッダー (パンくず・タイトル)
+       ==================================================== -->
+    <section class="page-header">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">ホーム</a> <span>/</span> <span>サービス紹介</span>
+        </div>
+        <h1 class="page-title">SERVICES</h1>
+        <p class="page-subtitle">
+          ツールの提供にとどまらない、エンタープライズの現場に寄り添う3つのAI自動化ソリューション
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================
+       サービス 1: Bridge Core (業務自動化AIエージェント)
+       ==================================================== -->
+    <section class="section" id="bridge-core">
+      <div class="container">
+        <div class="service-detail-box">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <span class="badge-pill" style="font-size: 0.85rem;">SERVICE 01</span>
+            <span style="font-size: 0.9rem; color: var(--color-primary); font-weight: 600;">業務特化型 AIエージェント</span>
+          </div>
+          <h2 style="font-size: 2.2rem; font-weight: 700; color: var(--color-primary-dark); margin-bottom: 20px;">
+            Bridge Core（ブリッジ コア）
+          </h2>
+          <p style="font-size: 1.1rem; color: var(--color-text-body); line-height: 1.8; margin-bottom: 32px;">
+            営業・経理・人事・CSなどの反復定型タスクを、自律的な判断と高い正確性で代行するAIエージェントです。単なるルールベースのRPAとは異なり、非構造化データの解釈や文脈理解を行いながら、業務プロセス全体を完遂します。
+          </p>
+
+          <div class="grid grid-2" style="margin-bottom: 32px;">
+            <div style="background: var(--color-bg-gray); padding: 24px; border-radius: 12px; border: 1px solid var(--color-border);">
+              <h4 style="font-size: 1rem; color: var(--color-primary-dark); margin-bottom: 12px; font-weight: 700;">
+                主な機能と対応業務
+              </h4>
+              <ul class="clean-feature-list" style="margin: 0;">
+                <li><strong>請求書・帳票の自動OCR照合:</strong> 自由形式のPDFやスキャン画像から項目を抽出、会計ERPと突合</li>
+                <li><strong>問い合わせ自動一次回答:</strong> 社内・社外からの多言語チャットやメールに文脈を理解して即時返信</li>
+                <li><strong>契約書・申請書のスクリーニング:</strong> 規程違反や入力漏れを自動検出し、是正提案を通知</li>
+                <li><strong>例外検知・ヒューマンインザループ:</strong> 確信度が低いケースのみ人間へ承認エスカレーション</li>
+              </ul>
+            </div>
+
+            <div style="background: var(--color-bg-gray); padding: 24px; border-radius: 12px; border: 1px solid var(--color-border);">
+              <h4 style="font-size: 1rem; color: var(--color-primary-dark); margin-bottom: 12px; font-weight: 700;">
+                期待される導入効果（ROI）
+              </h4>
+              <div style="display: flex; flex-direction: column; gap: 14px;">
+                <div>
+                  <div style="font-size: 0.85rem; color: var(--color-text-muted);">対象定型作業工数</div>
+                  <div style="font-size: 1.4rem; font-weight: 700; color: var(--color-primary-light);">最大 85% 削減</div>
+                </div>
+                <div>
+                  <div style="font-size: 0.85rem; color: var(--color-text-muted);">伝票・データ入力のエラー発生率</div>
+                  <div style="font-size: 1.4rem; font-weight: 700; color: var(--color-primary);">0.05% 未満へ低減</div>
+                </div>
+                <div>
+                  <div style="font-size: 0.85rem; color: var(--color-text-muted);">業務処理スピード</div>
+                  <div style="font-size: 1.4rem; font-weight: 700; color: var(--color-primary-dark);">約 12倍の高速化</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align: right;">
+            <a href="contact.html?service=core" class="btn btn-primary">Bridge Core について相談する</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+       サービス 2: Bridge Brain (社内ナレッジ活用AI)
+       ==================================================== -->
+    <section class="section section-gray" id="bridge-brain">
+      <div class="container">
+        <div class="service-detail-box" style="background: #ffffff;">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <span class="badge-pill" style="font-size: 0.85rem;">SERVICE 02</span>
+            <span style="font-size: 0.9rem; color: var(--color-primary); font-weight: 600;">社内ナレッジ活用AI</span>
+          </div>
+          <h2 style="font-size: 2.2rem; font-weight: 700; color: var(--color-primary-dark); margin-bottom: 20px;">
+            Bridge Brain（ブリッジ ブレイン）
+          </h2>
+          <p style="font-size: 1.1rem; color: var(--color-text-body); line-height: 1.8; margin-bottom: 32px;">
+            社内に点在するマニュアル、就業規則、過去の商談議事録、提案資料などの非構造化データを安全に集約（エンタープライズRAG）。社員一人ひとりに、全社の暗黙知を熟知した専属アシスタントを配備するような検索・作成環境を実現します。
+          </p>
+
+          <div class="grid grid-2" style="margin-bottom: 32px;">
+            <div style="background: var(--color-bg-gray); padding: 24px; border-radius: 12px; border: 1px solid var(--color-border);">
+              <h4 style="font-size: 1rem; color: var(--color-primary-dark); margin-bottom: 12px; font-weight: 700;">
+                主な機能と対応業務
+              </h4>
+              <ul class="clean-feature-list" style="margin: 0;">
+                <li><strong>高精度なセマンティック検索:</strong> 曖昧な質問文からでも、引用元ドキュメントの該当箇所を即座に特定</li>
+                <li><strong>提案書・稟議ドラフト自動生成:</strong> 過去の採用事例や自社ナレッジを引用し、骨子案を数秒で作成</li>
+                <li><strong>厳格な権限管理連動:</strong> Active DirectoryやIDプロバイダと連携し、社員の役職に応じた閲覧制限を遵守</li>
+                <li><strong>ハルシネーション（幻覚）抑止:</strong> 社内公認ドキュメントのみを根拠に回答し、出典リンクを必ず明記</li>
+              </ul>
+            </div>
+
+            <div style="background: var(--color-bg-gray); padding: 24px; border-radius: 12px; border: 1px solid var(--color-border);">
+              <h4 style="font-size: 1rem; color: var(--color-primary-dark); margin-bottom: 12px; font-weight: 700;">
+                期待される導入効果（ROI）
+              </h4>
+              <div style="display: flex; flex-direction: column; gap: 14px;">
+                <div>
+                  <div style="font-size: 0.85rem; color: var(--color-text-muted);">社内ドキュメント・資料の検索時間</div>
+                  <div style="font-size: 1.4rem; font-weight: 700; color: var(--color-primary-light);">1日あたり約 45分 削減</div>
+                </div>
+                <div>
+                  <div style="font-size: 0.85rem; color: var(--color-text-muted);">新任担当者の独り立ち育成期間</div>
+                  <div style="font-size: 1.4rem; font-weight: 700; color: var(--color-primary);">平均 40% 短縮</div>
+                </div>
+                <div>
+                  <div style="font-size: 0.85rem; color: var(--color-text-muted);">社内規定・ヘルプデスクへの問合せ</div>
+                  <div style="font-size: 1.4rem; font-weight: 700; color: var(--color-primary-dark);">最大 65% の自動解決</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align: right;">
+            <a href="contact.html?service=brain" class="btn btn-primary">Bridge Brain について相談する</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+       サービス 3: Bridge Connect (システム連携・業務フロー自動化)
+       ==================================================== -->
+    <section class="section" id="bridge-connect">
+      <div class="container">
+        <div class="service-detail-box">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <span class="badge-pill" style="font-size: 0.85rem;">SERVICE 03</span>
+            <span style="font-size: 0.9rem; color: var(--color-primary); font-weight: 600;">システム連携・ワークフロー自動化</span>
+          </div>
+          <h2 style="font-size: 2.2rem; font-weight: 700; color: var(--color-primary-dark); margin-bottom: 20px;">
+            Bridge Connect（ブリッジ コネクト）
+          </h2>
+          <p style="font-size: 1.1rem; color: var(--color-text-body); line-height: 1.8; margin-bottom: 32px;">
+            ERP、CRM、人事労務、オンプレミスのレガシーシステム、各種クラウドSaaSをまたぐ業務フローを、セキュアなAPI統合と高度なワークフロー制御で自動化。部門間のデータ分断（サイロ化）を解消します。
+          </p>
+
+          <div class="grid grid-2" style="margin-bottom: 32px;">
+            <div style="background: var(--color-bg-gray); padding: 24px; border-radius: 12px; border: 1px solid var(--color-border);">
+              <h4 style="font-size: 1rem; color: var(--color-primary-dark); margin-bottom: 12px; font-weight: 700;">
+                主な機能と対応業務
+              </h4>
+              <ul class="clean-feature-list" style="margin: 0;">
+                <li><strong>マルチシステム双方向連携:</strong> SAP、Salesforce、ServiceNow、Slack、Teamsなどとシームレス連動</li>
+                <li><strong>複雑な条件分岐ワークフロー:</strong> 金額条件や部門規程に応じた多段階の自動ルーティング</li>
+                <li><strong>リアルタイム障害監視・自己修復:</strong> API通信エラー発生時の自動リトライおよびアラート通知</li>
+                <li><strong>監査ログ・トレーサビリティ:</strong> すべてのデータ移動・更新履歴を改ざん不可能な形で記録</li>
+              </ul>
+            </div>
+
+            <div style="background: var(--color-bg-gray); padding: 24px; border-radius: 12px; border: 1px solid var(--color-border);">
+              <h4 style="font-size: 1rem; color: var(--color-primary-dark); margin-bottom: 12px; font-weight: 700;">
+                期待される導入効果（ROI）
+              </h4>
+              <div style="display: flex; flex-direction: column; gap: 14px;">
+                <div>
+                  <div style="font-size: 0.85rem; color: var(--color-text-muted);">部門間引き継ぎ待ち時間</div>
+                  <div style="font-size: 1.4rem; font-weight: 700; color: var(--color-primary-light);">最大 70% 削減</div>
+                </div>
+                <div>
+                  <div style="font-size: 0.85rem; color: var(--color-text-muted);">複数システムへの二重入力工数</div>
+                  <div style="font-size: 1.4rem; font-weight: 700; color: var(--color-primary);">ゼロ化（100%削減）</div>
+                </div>
+                <div>
+                  <div style="font-size: 0.85rem; color: var(--color-text-muted);">月末月初の締め処理リードタイム</div>
+                  <div style="font-size: 1.4rem; font-weight: 700; color: var(--color-primary-dark);">3営業日 短縮</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align: right;">
+            <a href="contact.html?service=connect" class="btn btn-primary">Bridge Connect について相談する</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+       セキュリティ・ガバナンスへの配慮
+       ==================================================== -->
+    <section class="section section-gray">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge-pill mb-16">SECURITY & COMPLIANCE</div>
+          <h2 class="section-title">エンタープライズ基準の堅牢なセキュリティ</h2>
+          <p class="section-subtitle">
+            機密情報や顧客データを保護するため、金融・医療レベルの厳格なセキュリティとガバナンス体制を完備しています。
+          </p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <h3 class="card-title">データの学習利用なし</h3>
+            <p class="card-desc">
+              お客様の入力データおよび社内文書データが外部AIモデルの再学習に利用されることは一切ありません。契約上でも明記しています。
+            </p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">閉域網（VPC）接続対応</h3>
+            <p class="card-desc">
+              AWS / Azure / GCP上の貴社専用プライベート閉域網（VPC）内に環境を構築可能。インターネットを経由しないセキュアな運用が可能です。
+            </p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">国際セキュリティ規格準拠</h3>
+            <p class="card-desc">
+              ISO/IEC 27001（ISMS）認証を取得済み。さらにSOC2 Type2レポートの定期監査を受け、安全性を第三者機関によって証明しています。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+       よくあるご質問 (FAQ アコーディオン)
+       ==================================================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge-pill mb-16">FAQ</div>
+          <h2 class="section-title">よくあるご質問</h2>
+          <p class="section-subtitle">
+            AI導入やサービス選定に関して、多くのお客様からいただく質問と回答をまとめました。
+          </p>
+        </div>
+
+        <div class="accordion" style="max-width: 800px; margin: 0 auto;">
+          <!-- 質問 1 -->
+          <div class="accordion-item">
+            <button class="accordion-trigger" type="button" aria-expanded="false">
+              <span>Q. AIに関する専門知識を持つ社員がいませんが、導入できますか？</span>
+              <span class="icon">＋</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                はい、全く問題ございません。NextBridgeでは、業務の棚卸しや要件定義から、プロンプトの設計・チューニング、現場担当者向けの操作レクチャーまで専任コンサルタントが一貫して伴走いたします。ITリテラシーに関わらず、現場の皆様が自然に使いこなせるよう支援します。
+              </div>
+            </div>
+          </div>
+
+          <!-- 質問 2 -->
+          <div class="accordion-item">
+            <button class="accordion-trigger" type="button" aria-expanded="false">
+              <span>Q. 既存のRPAツールや業務システム（SAP、Salesforce等）と何が違いますか？</span>
+              <span class="icon">＋</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                従来のRPAは「決まった画面の決まったボタンを押す」という定型ルールしか処理できず、画面変更や例外データで止まりがちでした。NextBridgeのAIエージェントは、非構造化データ（文脈、画像、自由記述文）を理解し、判断を伴う業務を自律遂行できます。また、既存のSAPやSalesforceとAPIで柔軟に連携して動くため、現行システムを無駄にしません。
+              </div>
+            </div>
+          </div>
+
+          <!-- 質問 3 -->
+          <div class="accordion-item">
+            <button class="accordion-trigger" type="button" aria-expanded="false">
+              <span>Q. 相談から本番稼働まで、どのくらいの期間がかかりますか？</span>
+              <span class="icon">＋</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                通常、最初のヒアリングからPoC（概念実証・パイロット検証）の実施まで約1〜2ヶ月、効果を検証した上で本番展開するまで全体で約2〜3ヶ月程度が標準的なタイムラインです。スモールスタートで早期に初期成果を出すアプローチをとっています。
+              </div>
+            </div>
+          </div>
+
+          <!-- 質問 4 -->
+          <div class="accordion-item">
+            <button class="accordion-trigger" type="button" aria-expanded="false">
+              <span>Q. 料金体系や契約形態はどのようになっていますか？</span>
+              <span class="icon">＋</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                初期の業務分析・エージェント構築費用（初期導入費）と、月額のシステム利用・伴走運用サポート費（月額サブスクリプション）から構成されます。対象となる業務規模や連携システム数に応じて最適なプランをご提案いたします。詳細は無料相談時にお見積もりいたします。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+       最終CTA
+       ==================================================== -->
+    <section class="section section-cta">
+      <div class="container" style="text-align: center;">
+        <h2 class="cta-title">貴社に最適なAIソリューションをご提案します</h2>
+        <p class="cta-subtitle">
+          現在の業務フローや抱えている課題をお聞かせいただければ、<br>
+          どのサービスでどれだけの削減効果が見込めるか、診断レポートを無料で作成いたします。
+        </p>
+        <div class="cta-actions">
+          <a href="contact.html" class="btn btn-cta-white btn-lg">
+            無料相談・AI適合度診断を申し込む
+          </a>
+          <a href="contact.html?type=download" class="btn btn-cta-outline btn-lg">
+            3大サービス詳細資料をダウンロード
+          </a>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.85rem; color: rgba(255,255,255,0.85);">
+          ※通常2営業日以内に専任コンサルタントよりご連絡いたします。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================
+       共通フッター
+       ==================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <span class="logo-symbol">NB</span> NextBridge
+          </a>
+          <p class="footer-desc">
+            NextBridgeは、大企業・エンタープライズの現場に寄り添うAIエージェント伴走パートナーです。業務分析から設計、導入、定着までを一貫支援します。
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">サービス</h4>
+          <ul class="footer-nav-list">
+            <li><a href="services.html#bridge-core">Bridge Core（業務自動化AI）</a></li>
+            <li><a href="services.html#bridge-brain">Bridge Brain（社内ナレッジAI）</a></li>
+            <li><a href="services.html#bridge-connect">Bridge Connect（システム連携）</a></li>
+            <li><a href="services.html#faq">よくあるご質問（FAQ）</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">企業・採用</h4>
+          <ul class="footer-nav-list">
+            <li><a href="company.html">会社概要</a></li>
+            <li><a href="company.html#message">代表メッセージ</a></li>
+            <li><a href="company.html#security">セキュリティ方針</a></li>
+            <li><a href="recruit.html">採用情報</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">お問い合わせ</h4>
+          <ul class="footer-nav-list">
+            <li><a href="contact.html">AI導入に関するご相談</a></li>
+            <li><a href="contact.html?type=download">サービス資料ダウンロード</a></li>
+            <li><a href="contact.html?type=partner">パートナー提携について</a></li>
+            <li><a href="contact.html">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 NextBridge Inc. All rights reserved. （本サイトは架空企業の制作デモです）</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

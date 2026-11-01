@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お問い合わせ・資料請求 | NextBridge（ネクストブリッジ）</title>
+  <meta name="description" content="NextBridgeへのお問い合わせ・サービス資料請求ページです。AI導入のご相談、業務棚卸しの診断依頼、採用に関するカジュアル面談のお申し込みなど、お気軽にお問い合わせください。">
+  
+  <!-- Google Fonts: Zen Kaku Gothic Antique, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Kaku+Gothic+Antique:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ====================================================
+       1. 共通ヘッダー
+       ==================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo" aria-label="NextBridge トップページ">
+        <span class="logo-symbol">NB</span>
+        Next<span>Bridge</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="メインナビゲーション">
+        <ul class="nav-links">
+          <li><a href="index.html#top">ホーム</a></li>
+          <li><a href="services.html">サービス紹介</a></li>
+          <li><a href="index.html#case-studies">導入事例</a></li>
+          <li><a href="company.html">会社概要</a></li>
+          <li><a href="recruit.html">採用情報</a></li>
+        </ul>
+        <div class="header-cta-group">
+          <a href="contact.html?type=download" class="btn btn-outline">資料ダウンロード</a>
+          <a href="contact.html" class="btn btn-primary" style="background: var(--color-primary-dark);">無料相談・お問い合わせ</a>
+        </div>
+      </nav>
+
+      <button class="hamburger-btn" type="button" aria-label="メニューを開く" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- モバイル用ナビゲーション -->
+  <div class="mobile-nav" aria-label="モバイルナビゲーション">
+    <div class="mobile-nav-inner">
+      <ul class="mobile-nav-links">
+        <li><a href="index.html#top">ホーム</a></li>
+        <li><a href="services.html">サービス紹介</a></li>
+        <li><a href="index.html#case-studies">導入事例</a></li>
+        <li><a href="company.html">会社概要</a></li>
+        <li><a href="recruit.html">採用情報</a></li>
+      </ul>
+      <div class="mobile-cta-group">
+        <a href="contact.html?type=download" class="btn btn-outline">サービス資料を請求する</a>
+        <a href="contact.html" class="btn btn-primary">AI導入について相談する</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ====================================================
+       ページヘッダー
+       ==================================================== -->
+    <section class="page-header">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">ホーム</a> <span>/</span> <span>お問い合わせ</span>
+        </div>
+        <h1 class="page-title">CONTACT</h1>
+        <p class="page-subtitle">
+          AI導入に関するご相談、サービス資料請求、お見積もりのご依頼など、専任コンサルタントが丁寧に対応いたします。
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================
+       お問い合わせフォームセクション
+       ※ 社内勝ちパターン規定順守：
+         個人情報から入力させず、まずは「相談内容・希望サービス」から入力させ、
+         その後に会社情報・連絡先を入力してもらう順序設計で離脱を防止。
+       ==================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="form-container">
+
+          <!-- 導入案内バナー -->
+          <div style="background: #e0f2fe; border-left: 4px solid var(--color-primary-light); padding: 16px 20px; border-radius: 8px; margin-bottom: 32px; font-size: 0.9rem; color: #0369a1;">
+            <strong>【安心サポート】</strong> まだ具体的な要件や導入時期が決まっていない初期段階でも歓迎です。「自社業務でAIが使えるか知りたい」というレベルからお気軽にご相談ください。
+          </div>
+
+          <form id="contactForm" novalidate>
+            <!-- ------------------------------------------------
+                 ステップ 1: ご相談内容・希望サービスの選択 (心理的ハードルを下げる)
+                 ------------------------------------------------ -->
+            <div style="margin-bottom: 32px; padding-bottom: 24px; border-bottom: 2px dashed var(--color-border);">
+              <h3 style="font-size: 1.2rem; color: var(--color-primary-dark); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                <span style="background: var(--color-primary-light); color: #fff; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.85rem;">1</span>
+                ご相談内容・ご希望について
+              </h3>
+
+              <div class="form-group">
+                <label class="form-label" for="inquiryType">
+                  お問い合わせ種別 <span class="badge-required">必須</span>
+                </label>
+                <select id="inquiryType" name="inquiryType" class="form-select" required>
+                  <option value="" disabled selected>選択してください</option>
+                  <option value="consultation">AI導入・業務棚卸しの無料相談</option>
+                  <option value="download">サービス紹介資料の請求（ダウンロード）</option>
+                  <option value="estimate">費用・お見積もりのご相談</option>
+                  <option value="partner">パートナー・アライアンス提携について</option>
+                  <option value="recruit">採用・カジュアル面談の希望</option>
+                  <option value="other">その他のお問い合わせ</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  ご興味のあるサービス（複数選択可）
+                </label>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 8px;">
+                  <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer;">
+                    <input type="checkbox" name="services" value="bridge_core" id="chkCore">
+                    <span>Bridge Core（業務自動化AI）</span>
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer;">
+                    <input type="checkbox" name="services" value="bridge_brain" id="chkBrain">
+                    <span>Bridge Brain（社内ナレッジAI）</span>
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer;">
+                    <input type="checkbox" name="services" value="bridge_connect" id="chkConnect">
+                    <span>Bridge Connect（システム連携）</span>
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer;">
+                    <input type="checkbox" name="services" value="not_sure">
+                    <span>まだ未定・相談して決めたい</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="message">
+                  現在抱えている業務課題・ご相談内容 <span class="badge-required">必須</span>
+                </label>
+                <textarea id="message" name="message" class="form-textarea" placeholder="例：経理部門における請求書突合に毎月多くの時間がかかっており、AIで自動化できるか相談したい。また、セキュリティ基準としてどのような対策が取られているか知りたい。" required></textarea>
+                <span class="form-hint">※詳細が決まっていない場合でも、現状のお困りごとを簡単にご記入ください。</span>
+              </div>
+            </div>
+
+            <!-- ------------------------------------------------
+                 ステップ 2: お客様情報のご入力 (目的入力後に記入)
+                 ------------------------------------------------ -->
+            <div style="margin-bottom: 32px;">
+              <h3 style="font-size: 1.2rem; color: var(--color-primary-dark); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                <span style="background: var(--color-primary-light); color: #fff; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.85rem;">2</span>
+                貴社およびお客様の情報について
+              </h3>
+
+              <div class="grid grid-2" style="gap: 16px;">
+                <div class="form-group">
+                  <label class="form-label" for="company">
+                    貴社名（法人名） <span class="badge-required">必須</span>
+                  </label>
+                  <input type="text" id="company" name="company" class="form-input" placeholder="例：株式会社〇〇〇〇" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="department">
+                    部署名・お役職
+                  </label>
+                  <input type="text" id="department" name="department" class="form-input" placeholder="例：DX推進部 部長">
+                </div>
+              </div>
+
+              <div class="grid grid-2" style="gap: 16px;">
+                <div class="form-group">
+                  <label class="form-label" for="userName">
+                    お名前 <span class="badge-required">必須</span>
+                  </label>
+                  <input type="text" id="userName" name="userName" class="form-input" placeholder="例：山田 太郎" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="userEmail">
+                    ビジネスメールアドレス <span class="badge-required">必須</span>
+                  </label>
+                  <input type="email" id="userEmail" name="userEmail" class="form-input" placeholder="例：yamada@example.co.jp" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="phone">
+                  お電話番号
+                </label>
+                <input type="tel" id="phone" name="phone" class="form-input" placeholder="例：03-1234-5678">
+              </div>
+            </div>
+
+            <!-- 個人情報の取り扱い同意 -->
+            <div class="form-group" style="text-align: center; margin-bottom: 28px;">
+              <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer;">
+                <input type="checkbox" id="privacyAgree" name="privacyAgree" required>
+                <span><a href="#" style="color: var(--color-primary-light); text-decoration: underline;">プライバシーポリシー（個人情報の取り扱い）</a>に同意する</span>
+              </label>
+            </div>
+
+            <!-- 送信ボタンと安心アナウンス（返信目安明記） -->
+            <div style="text-align: center;">
+              <button type="submit" class="btn btn-primary btn-lg" style="min-width: 280px; font-size: 1.1rem; padding: 16px 36px;">
+                入力内容を送信する
+              </button>
+              <p style="margin-top: 14px; font-size: 0.85rem; color: var(--color-text-muted);">
+                ※通常2営業日以内に専任コンサルタントよりご連絡いたします。無理な営業は一切いたしません。
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================
+       デモ用送信完了モーダルウィンドウ
+       ==================================================== -->
+  <div class="modal" id="demoModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="badge-pill mb-16" style="margin-bottom: 20px;">
+        <span class="status-indicator"></span>
+        送信完了
+      </div>
+      <h3 class="modal-title">お問い合わせを受け付けました</h3>
+      <p class="modal-text">
+        NextBridgeへお問い合わせいただき誠にありがとうございます。<br>
+        ご入力いただいたメールアドレス宛に受付完了メールをお送りいたしました。<br><br>
+        <strong>通常2営業日以内</strong>に、担当の専任コンサルタントより詳細なヒアリングまたは日程調整のご連絡を差し上げます。
+      </p>
+      <div style="text-align: center; margin-top: 24px;">
+        <button type="button" class="btn btn-primary" id="modalCloseBtn">
+          トップページへ戻る
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================
+       共通フッター
+       ==================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <span class="logo-symbol">NB</span> NextBridge
+          </a>
+          <p class="footer-desc">
+            NextBridgeは、大企業・エンタープライズの現場に寄り添うAIエージェント伴走パートナーです。業務分析から設計、導入、定着までを一貫支援します。
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">サービス</h4>
+          <ul class="footer-nav-list">
+            <li><a href="services.html#bridge-core">Bridge Core（業務自動化AI）</a></li>
+            <li><a href="services.html#bridge-brain">Bridge Brain（社内ナレッジAI）</a></li>
+            <li><a href="services.html#bridge-connect">Bridge Connect（システム連携）</a></li>
+            <li><a href="services.html#faq">よくあるご質問（FAQ）</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">企業・採用</h4>
+          <ul class="footer-nav-list">
+            <li><a href="company.html">会社概要</a></li>
+            <li><a href="company.html#message">代表メッセージ</a></li>
+            <li><a href="company.html#security">セキュリティ方針</a></li>
+            <li><a href="recruit.html">採用情報</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">お問い合わせ</h4>
+          <ul class="footer-nav-list">
+            <li><a href="contact.html">AI導入に関するご相談</a></li>
+            <li><a href="contact.html?type=download">サービス資料ダウンロード</a></li>
+            <li><a href="contact.html?type=partner">パートナー提携について</a></li>
+            <li><a href="contact.html">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 NextBridge Inc. All rights reserved. （本サイトは架空企業の制作デモです）</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // URLクエリパラメータによる初期セレクト自動選択
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const type = urlParams.get('type');
+      const service = urlParams.get('service');
+      const inquirySelect = document.getElementById('inquiryType');
+
+      if (type && inquirySelect) {
+        if (type === 'download') inquirySelect.value = 'download';
+        if (type === 'recruit') inquirySelect.value = 'recruit';
+        if (type === 'partner') inquirySelect.value = 'partner';
+      }
+
+      if (service) {
+        if (service === 'core') document.getElementById('chkCore').checked = true;
+        if (service === 'brain') document.getElementById('chkBrain').checked = true;
+        if (service === 'connect') document.getElementById('chkConnect').checked = true;
+      }
+    });
+  </script>
+</body>
+</html>
