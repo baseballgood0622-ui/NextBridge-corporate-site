@@ -3,202 +3,206 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>会社概要 | NextBridge（ネクストブリッジ）</title>
-  <meta name="description" content="NextBridgeの会社情報、企業理念（Mission/Vision/Values）、代表メッセージ、セキュリティおよびコンプライアンス方針をご紹介します。">
-  
-  <!-- Google Fonts: Zen Kaku Gothic Antique, Inter -->
+  <title>会社概要 | NextBridge - 企業情報・代表メッセージ・ミッション</title>
+  <meta name="description" content="NextBridgeの会社情報、代表メッセージ、企業ミッション、私たちが大切にしている4つの価値観（Core Values）をご紹介します。">
+  <!-- Webフォント（Plus Jakarta Sans / Noto Sans JP 900 Black：迫力と訴求力の最大化）読み込み -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Kaku+Gothic+Antique:wght@400;500;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
 </head>
 <body>
 
-  <!-- ====================================================
-       1. 共通ヘッダー
-       ==================================================== -->
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="index.html" class="site-logo" aria-label="NextBridge トップページ">
-        <span class="logo-symbol">NB</span>
-        Next<span>Bridge</span>
+  <!-- ======================================================================
+       共通ヘッダー
+       ====================================================================== -->
+  <header class="site-header" role="banner">
+    <div class="container header-container">
+      <a href="index.html" class="site-logo" aria-label="NextBridge ホームへ">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#1B2A4A"/>
+          <path d="M10 26V10L18 20L26 10V26" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="20" r="3" fill="#60A5FA"/>
+        </svg>
+        <span>Next<span class="logo-accent">Bridge</span></span>
       </a>
 
-      <nav class="desktop-nav" aria-label="メインナビゲーション">
-        <ul class="nav-links">
-          <li><a href="index.html#top">ホーム</a></li>
-          <li><a href="services.html">サービス紹介</a></li>
-          <li><a href="index.html#case-studies">導入事例</a></li>
-          <li><a href="company.html" style="color: var(--color-primary-light); font-weight: 700;">会社概要</a></li>
-          <li><a href="recruit.html">採用情報</a></li>
+      <nav class="site-nav" role="navigation" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">ホーム</a></li>
+          <li><a href="services.html" class="nav-link">サービス紹介</a></li>
+          <li><a href="index.html#cases" class="nav-link">導入事例</a></li>
+          <li><a href="company.html" class="nav-link active" aria-current="page">会社概要</a></li>
+          <li><a href="careers.html" class="nav-link">採用情報</a></li>
         </ul>
-        <div class="header-cta-group">
-          <a href="contact.html?type=download" class="btn btn-outline">資料ダウンロード</a>
-          <a href="contact.html" class="btn btn-primary">無料相談・お問い合わせ</a>
+        <div class="header-actions-mobile" style="display: none;">
+          <a href="contact.html?type=doc" class="btn btn-secondary btn-sm btn-download-doc">資料ダウンロード</a>
+          <a href="contact.html" class="btn btn-primary btn-sm">お問い合わせ</a>
         </div>
       </nav>
 
-      <button class="hamburger-btn" type="button" aria-label="メニューを開く" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
+      <div class="header-actions">
+        <a href="contact.html?type=doc" class="btn btn-secondary btn-sm btn-download-doc">
+          <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          資料ダウンロード
+        </a>
+        <a href="contact.html" class="btn btn-primary btn-sm">
+          お問い合わせ
+          <svg class="icon icon-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
+        </a>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" aria-label="メニューを開閉する" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
       </button>
     </div>
   </header>
 
-  <!-- モバイル用ナビゲーション -->
-  <div class="mobile-nav" aria-label="モバイルナビゲーション">
-    <div class="mobile-nav-inner">
-      <ul class="mobile-nav-links">
-        <li><a href="index.html#top">ホーム</a></li>
-        <li><a href="services.html">サービス紹介</a></li>
-        <li><a href="index.html#case-studies">導入事例</a></li>
-        <li><a href="company.html">会社概要</a></li>
-        <li><a href="recruit.html">採用情報</a></li>
-      </ul>
-      <div class="mobile-cta-group">
-        <a href="contact.html?type=download" class="btn btn-outline">サービス資料を請求する</a>
-        <a href="contact.html" class="btn btn-primary">AI導入について相談する</a>
-      </div>
-    </div>
-  </div>
-
-  <main>
-    <!-- ====================================================
-       ページヘッダー (パンくず・タイトル)
-       ==================================================== -->
-    <section class="page-header">
+  <main id="main-content">
+    <!-- ページヒーロー -->
+    <section class="page-hero">
       <div class="container">
-        <div class="breadcrumb">
-          <a href="index.html">ホーム</a> <span>/</span> <span>会社概要</span>
-        </div>
-        <h1 class="page-title">ABOUT US</h1>
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <a href="index.html">ホーム</a>
+          <span>/</span>
+          <span aria-current="page">会社概要</span>
+        </nav>
+        <span class="section-tag">About NextBridge</span>
+        <h1 class="page-title">企業情報・理念</h1>
         <p class="page-subtitle">
-          テクノロジーと現場の架け橋となり、企業の未来をともに拓く
+          AIの技術力だけではなく、大企業の業務の現場と成果に真摯に向き合うパートナーです。
         </p>
       </div>
     </section>
 
-    <!-- ====================================================
-       企業理念 (Mission / Vision / Values)
-       ==================================================== -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="badge-pill mb-16">PHILOSOPHY</div>
-          <h2 class="section-title">企業理念</h2>
-          <p class="section-subtitle">
-            NextBridgeが大切にする使命と、私たちが目指すこれからの社会の姿です。
+    <!-- ======================================================================
+         7-1. 企業理念・ミッション
+         ====================================================================== -->
+    <section class="section" id="mission" aria-labelledby="mission-heading">
+      <div class="container container-narrow">
+        <div class="section-header fade-up">
+          <span class="section-tag">Mission & Vision</span>
+          <h2 id="mission-heading" class="section-title">ミッション</h2>
+        </div>
+
+        <div class="mission-box fade-up">
+          <p class="mission-lead">
+            「AIで企業の働き方を変え、その変革を確かな成果へと橋渡しする。」
+          </p>
+          <p class="mission-text">
+            テクノロジーの進化はかつてないスピードで進んでいますが、多くの大企業の現場では依然として旧態依然とした手作業やシステムの分断が残されています。<br><br>
+            NextBridgeは、最先端のAIエージェント技術と現場に深く入り込む泥臭い伴走支援の架け橋（Bridge）となり、すべての働く人々が本来の創造性を発揮できる社会を実現します。
           </p>
         </div>
+      </div>
+    </section>
 
-        <div class="grid grid-2" style="margin-bottom: 40px;">
-          <div class="card" style="border-top: 4px solid var(--color-primary-light);">
-            <div class="badge-pill mb-16" style="font-size: 0.8rem;">MISSION</div>
-            <h3 style="font-size: 1.4rem; font-weight: 700; color: var(--color-primary-dark); margin-bottom: 12px;">
-              AIで企業の働き方を変え、<br>その変革を確かな成果へとつなげる。
-            </h3>
-            <p style="font-size: 0.95rem; color: var(--color-text-body); line-height: 1.7;">
-              単に便利なツールを提供するだけでは、企業の構造的な課題は解決しません。私たちは現場のリアルな痛みに耳を傾け、人とAIが有機的に協働できる体制を泥臭く創り上げることで、お客様の持続的な成長に貢献します。
-            </p>
-          </div>
-
-          <div class="card" style="border-top: 4px solid var(--color-primary);">
-            <div class="badge-pill mb-16" style="font-size: 0.8rem;">VISION</div>
-            <h3 style="font-size: 1.4rem; font-weight: 700; color: var(--color-primary-dark); margin-bottom: 12px;">
-              人とAIが共創し、<br>誰もが本質的な価値創造に集中できる社会へ。
-            </h3>
-            <p style="font-size: 0.95rem; color: var(--color-text-body); line-height: 1.7;">
-              定型業務や手作業の束縛から人々を解放し、人間だからこそ発揮できる創造性、意思決定、共感の力にリソースを集中できる世界を実現します。AIは人の仕事を奪うものではなく、人の可能性を最大化する最高のパートナーです。
-            </p>
-          </div>
+    <!-- ======================================================================
+         7-2. 代表メッセージ
+         ====================================================================== -->
+    <section class="section section-bg-light" id="message" aria-labelledby="message-heading">
+      <div class="container container-narrow">
+        <div class="section-header fade-up">
+          <span class="section-tag">Message from CEO</span>
+          <h2 id="message-heading" class="section-title">代表メッセージ</h2>
         </div>
 
-        <div style="background: var(--color-bg-gray); border-radius: 16px; padding: 32px 40px; border: 1px solid var(--color-border);">
-          <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--color-primary-dark); margin-bottom: 20px; text-align: center;">
-            3つの行動指針（VALUES）
-          </h3>
-          <div class="grid grid-3">
-            <div>
-              <div style="font-weight: 700; color: var(--color-primary-light); font-size: 1.1rem; margin-bottom: 8px;">01. 顧客起点と現場主義</div>
-              <p style="font-size: 0.9rem; color: var(--color-text-body); line-height: 1.6;">
-                技術論に終始せず、常に「現場の担当者が本当に楽になるか」「経営の成果に結びつくか」を第一の判断基準とします。
-              </p>
-            </div>
-            <div>
-              <div style="font-weight: 700; color: var(--color-primary-light); font-size: 1.1rem; margin-bottom: 8px;">02. 泥臭い伴走の徹底</div>
-              <p style="font-size: 0.9rem; color: var(--color-text-body); line-height: 1.6;">
-                導入後の定着こそが変革の成否を分けます。困難な調整や運用の微細な違和感にも真正面から向き合い、定着までやり切ります。
-              </p>
-            </div>
-            <div>
-              <div style="font-weight: 700; color: var(--color-primary-light); font-size: 1.1rem; margin-bottom: 8px;">03. 技術の責任ある社会実装</div>
-              <p style="font-size: 0.9rem; color: var(--color-text-body); line-height: 1.6;">
-                先端AIの可能性を追求しつつも、セキュリティ、倫理、透明性を徹底的に担保し、社会に信頼される技術実装を行います。
-              </p>
-            </div>
+        <div class="ceo-message-card fade-up">
+          <div class="ceo-message-lead">
+            「AIツールを納品して終わる関係では、企業の業務は変わらない。」
+          </div>
+
+          <div class="ceo-message-body">
+            <p>
+              多くの大企業で<strong>「ツールのアカウントを配ったが、現場で使われない」</strong>という課題が起きています。大企業の業務には長年培われた固有の例外ルールがあり、汎用ツールを渡すだけで自動化できるほど現実は単純ではないからです。
+            </p>
+            <p>
+              だからこそ私たちNextBridgeは、<strong>「業務の棚卸しと分析」から「AIの設計・実装」、そして「導入後の運用改善」まで一貫して支援する伴走型モデル</strong>にこだわっています。現場が「本当に仕事が楽になった」と実感するまで決して手を引きません。
+            </p>
+            <p>
+              最先端の技術を実直に、誠実に、ビジネスの成果へと結びつける——それが私たちの使命です。
+            </p>
+          </div>
+
+          <div class="ceo-signature">
+            <span class="ceo-role">NextBridge株式会社 代表取締役CEO</span>
+            <span class="ceo-name">神崎 健太郎</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ====================================================
-       代表メッセージ
-       ==================================================== -->
-    <section class="section section-gray" id="message">
+    <!-- ======================================================================
+         7-3. 私たちが大切にする4つのコアバリュー
+         ====================================================================== -->
+    <section class="section" id="values" aria-labelledby="values-heading">
       <div class="container">
-        <div style="background: #ffffff; border-radius: 16px; border: 1px solid var(--color-border); padding: 48px; max-width: 960px; margin: 0 auto; box-shadow: var(--shadow-sm);">
-          <div class="badge-pill mb-16">MESSAGE</div>
-          <h2 style="font-size: 1.8rem; font-weight: 700; color: var(--color-primary-dark); margin-bottom: 24px;">
-            「AIツールを渡すだけでは、現場は変わらない。」<br>
-            その強い問題意識から、NextBridgeは始まりました。
-          </h2>
+        <div class="section-header fade-up">
+          <span class="section-tag">Core Values</span>
+          <h2 id="values-heading" class="section-title">私たちが大切にしている4つの価値観</h2>
+          <p class="section-subtitle">日々の意思決定や顧客への向き合い方の行動規範です。</p>
+        </div>
 
-          <div style="font-size: 0.95rem; color: var(--color-text-body); line-height: 1.9; display: flex; flex-direction: column; gap: 16px;">
-            <p>
-              生成AIの目覚ましい進化により、「AIで業務を効率化しよう」という掛け声はどの企業でも当たり前のものとなりました。しかし、現実のエンタープライズ現場を見渡すと、「ツールを導入したものの現場が使いこなせない」「業務フローが変わらず結局人手で二重チェックしている」という声が後を絶ちません。
-            </p>
-            <p>
-              企業の業務は、数十年にわたる歴史と社内ルール、複雑な例外処理が網の目のように絡み合っています。一般的なAIチャットボットを導入するだけでは、この複雑な壁を乗り越えることは不可能です。
-            </p>
-            <p>
-              必要なのは、<strong>「業務そのものを深く理解し、AIを現場のルールに適合させ、定着するまで一緒に汗を流す伴走者」</strong>です。NextBridgeは、お客様の業務をゼロから紐解き、現場の担当者が自信を持って使えるAIエージェントを構築・運用し続けることをお約束します。
-            </p>
-            <p>
-              テクノロジーと現場の架け橋（NextBridge）となり、日本の産業を支える大企業が、本来持つ創造性と強みを再び解き放てるよう、全力を尽くしてまいります。
+        <div class="problems-grid">
+          <div class="problem-card fade-up">
+            <span class="problem-number">Value 01</span>
+            <h3 class="problem-card-title">顧客の成果を最優先する (Outcome First)</h3>
+            <p class="problem-card-desc">
+              技術の自己満足に陥らず、「業務時間がどれだけ削減されたか」「現場がどれだけ本質的業務に集中できたか」という実際の事業成果を唯一の評価基準とします。
             </p>
           </div>
 
-          <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border); display: flex; justify-content: flex-end; align-items: flex-end;">
-            <div style="text-align: right;">
-              <div style="font-size: 0.85rem; color: var(--color-text-muted);">NextBridge株式会社 代表取締役CEO</div>
-              <div style="font-size: 1.3rem; font-weight: 700; color: var(--color-primary-dark); margin-top: 4px;">神崎 悠馬（Yuma Kanzaki）</div>
-            </div>
+          <div class="problem-card fade-up">
+            <span class="problem-number">Value 02</span>
+            <h3 class="problem-card-title">現場に入り込み伴走する (Deep Hands-on)</h3>
+            <p class="problem-card-desc">
+              机上の空論ではなく、実際の業務手順書や例外ケースを現場の方々と同じ視点で確認。運用の痛みや課題に真摯に寄り添い続けます。
+            </p>
+          </div>
+
+          <div class="problem-card fade-up">
+            <span class="problem-number">Value 03</span>
+            <h3 class="problem-card-title">セキュア＆高品質を徹底 (Enterprise Grade)</h3>
+            <p class="problem-card-desc">
+              大企業のコンプライアンスや情報セキュリティ基準に妥協せず、データ漏洩・誤学習のない堅牢で信頼性の高いシステム設計を担保します。
+            </p>
+          </div>
+
+          <div class="problem-card fade-up">
+            <span class="problem-number">Value 04</span>
+            <h3 class="problem-card-title">継続的に進化し続ける (Continuous Evolution)</h3>
+            <p class="problem-card-desc">
+              一度構築して終わりにせず、日々の運用ログをもとにプロンプトの調整や業務プロセスの見直しを毎月行い、システムの価値を向上させ続けます。
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ====================================================
-       会社概要テーブル
-       ==================================================== -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="badge-pill mb-16">COMPANY PROFILE</div>
-          <h2 class="section-title">会社情報</h2>
-          <p class="section-subtitle">
-            NextBridge株式会社の基本情報です。
-          </p>
+    <!-- ======================================================================
+         7-4. 会社概要テーブル
+         ====================================================================== -->
+    <section class="section section-bg-light" id="overview" aria-labelledby="company-info-heading">
+      <div class="container container-narrow">
+        <div class="section-header fade-up">
+          <span class="section-tag">Corporate Info</span>
+          <h2 id="company-info-heading" class="section-title">会社概要</h2>
         </div>
 
-        <div style="max-width: 860px; margin: 0 auto; background: var(--color-bg-card); border-radius: 12px; border: 1px solid var(--color-border); overflow: hidden;">
-          <table class="table-corporate">
+        <!-- スマホ画面では項目名と内容を縦積みにして横スクロール不要にする -->
+        <div class="table-responsive table-stacked-mobile fade-up">
+          <table class="custom-table">
             <tbody>
               <tr>
-                <th>会社名</th>
-                <td>NextBridge株式会社（英文表記: NextBridge Inc.）</td>
+                <th style="width: 30%;">会社名</th>
+                <td>NextBridge株式会社（英語表記：NextBridge Inc.）</td>
               </tr>
               <tr>
                 <th>設立</th>
@@ -206,151 +210,119 @@
               </tr>
               <tr>
                 <th>資本金</th>
-                <td>2億4,000万円（資本準備金含む）</td>
+                <td>3億5,000万円（資本準備金含む）※デモ設定</td>
               </tr>
               <tr>
                 <th>代表者</th>
-                <td>代表取締役CEO 神崎 悠馬</td>
+                <td>代表取締役CEO 神崎 健太郎</td>
               </tr>
               <tr>
-                <th>所在地</th>
-                <td>
-                  〒100-0005<br>
-                  東京都千代田区丸の内1丁目8番2号 鉄鋼ビルディング 16階
-                </td>
+                <th>本社所在地</th>
+                <td>〒100-0004 東京都千代田区大手町1-2-1 Otemachi Tech Tower 18F</td>
               </tr>
               <tr>
                 <th>事業内容</th>
                 <td>
-                  1. エンタープライズ向け自律型AIエージェントの企画・開発・運用<br>
-                  2. 業務プロセスの可視化・棚卸しおよびDX推進コンサルティング<br>
-                  3. 社内ナレッジ統合検索・活用基盤（RAG）の導入支援<br>
-                  4. 基幹システム（ERP/CRM等）とAIの連携インテグレーション支援
+                  1. エンタープライズ向けAIエージェントプラットフォームの開発・提供<br>
+                  2. 業務自動化・DX推進コンサルティングおよび業務分析支援<br>
+                  3. 社内ナレッジ統合・システム連携ソリューションの構築・保守運用
                 </td>
               </tr>
               <tr>
-                <th>主要取引銀行</th>
-                <td>三菱UFJ銀行 本店、三井住友銀行 丸の内支店</td>
+                <th>認証・取得規格</th>
+                <td>ISO/IEC 27001（ISMS認証）、SOC2 Type2 報告書受領（デモ設定）</td>
               </tr>
               <tr>
-                <th>認証・加盟団体</th>
-                <td>
-                  ISO/IEC 27001 (ISMS) 認証取得<br>
-                  一般社団法人 日本ディープラーニング協会 (JDLA) 正会員<br>
-                  一般社団法人 人工知能学会 (JSAI) 賛助会員
-                </td>
+                <th>取引先金融機関</th>
+                <td>三井住友銀行、三菱UFJ銀行、みずほ銀行</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p style="text-align: center; font-size: 0.75rem; color: var(--color-text-muted); margin-top: 16px;">
-          ※上記は架空の企業概要データです。
+
+        <p class="stats-disclaimer">
+          ※本ページに記載の情報は、コーポレートサイト制作用の架空デモ情報です。実在する特定の団体や企業とは関係ございません。
         </p>
       </div>
     </section>
 
-    <!-- ====================================================
-       セキュリティ・ガバナンス方針
-       ==================================================== -->
-    <section class="section section-gray" id="security">
+    <!-- 最終CTA -->
+    <section class="cta-section" aria-labelledby="cta-heading-comp">
       <div class="container">
-        <div class="section-header">
-          <div class="badge-pill mb-16">GOVERNANCE & TRUST</div>
-          <h2 class="section-title">セキュリティ・ガバナンス方針</h2>
-          <p class="section-subtitle">
-            大企業のお客様が安心してAIを活用できるよう、最高水準の情報セキュリティマネジメントを運用しています。
-          </p>
-        </div>
-
-        <div class="grid grid-2" style="max-width: 900px; margin: 0 auto;">
-          <div class="card">
-            <h4 style="font-size: 1.1rem; color: var(--color-primary-dark); margin-bottom: 10px;">情報セキュリティ基本方針</h4>
-            <p style="font-size: 0.9rem; color: var(--color-text-body); line-height: 1.6;">
-              当社は情報資産の保護を経営上の最優先課題と位置付け、ISMS（情報セキュリティマネジメントシステム）の国際規格に基づき、継続的なリスクアセスメントと従業員教育を徹底しています。
-            </p>
-          </div>
-          <div class="card">
-            <h4 style="font-size: 1.1rem; color: var(--color-primary-dark); margin-bottom: 10px;">AI倫理・ハルシネーション対策</h4>
-            <p style="font-size: 0.9rem; color: var(--color-text-body); line-height: 1.6;">
-              AIが生成する回答の信頼性を担保するため、引用元エビデンスの明示義務化、不適切コンテンツのフィルタリング、人間の最終承認プロセス（ヒューマンインザループ）を標準設計に組み込んでいます。
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================
-       最終CTA
-       ==================================================== -->
-    <section class="section section-cta">
-      <div class="container" style="text-align: center;">
-        <h2 class="cta-title">信頼できるAI伴走パートナーをお探しの企業様へ</h2>
+        <h2 id="cta-heading-comp" class="cta-title">NextBridgeの伴走支援を、貴社の現場で。</h2>
         <p class="cta-subtitle">
-          貴社のセキュリティ要件や業務環境に合わせた具体的な導入計画をご提案します。
+          まずは貴社の業務課題をお聞かせください。無理な営業やツールの押し売りは一切いたしません。
         </p>
-        <div class="cta-actions">
-          <a href="contact.html" class="btn btn-cta-white btn-lg">
-            無料相談・お問い合わせ
+        <div class="cta-buttons">
+          <a href="contact.html" class="btn btn-primary btn-lg">
+            AI導入について相談する（無料）
+            <svg class="icon icon-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
           </a>
-          <a href="contact.html?type=download" class="btn btn-cta-outline btn-lg">
-            会社案内・サービス資料を請求
+          <a href="contact.html?type=doc" class="btn btn-outline-white btn-lg btn-download-doc">
+            サービス資料をダウンロード
           </a>
         </div>
-        <p style="margin-top: 20px; font-size: 0.85rem; color: rgba(255,255,255,0.85);">
-          ※通常2営業日以内に専任コンサルタントよりご連絡いたします。
-        </p>
       </div>
     </section>
   </main>
 
-  <!-- ====================================================
-       共通フッター
-       ==================================================== -->
-  <footer class="site-footer">
+  <!-- 共通フッター -->
+  <footer class="site-footer" role="contentinfo">
     <div class="container">
-      <div class="footer-grid">
+      <div class="footer-top">
         <div class="footer-brand">
           <a href="index.html" class="footer-logo">
-            <span class="logo-symbol">NB</span> NextBridge
+            <svg viewBox="0 0 36 36" fill="none" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="8" fill="#1E293B"/>
+              <path d="M10 26V10L18 20L26 10V26" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="18" cy="20" r="3" fill="#60A5FA"/>
+            </svg>
+            <span>NextBridge</span>
           </a>
           <p class="footer-desc">
-            NextBridgeは、大企業・エンタープライズの現場に寄り添うAIエージェント伴走パートナーです。業務分析から設計、導入、定着までを一貫支援します。
+            NextBridgeは、AIエージェントの導入から運用改善までを一貫支援するB2Bテクノロジー企業です。
           </p>
         </div>
 
-        <div>
-          <h4 class="footer-heading">サービス</h4>
+        <div class="footer-nav-col">
+          <h3 class="footer-nav-title">サービス</h3>
           <ul class="footer-nav-list">
-            <li><a href="services.html#bridge-core">Bridge Core（業務自動化AI）</a></li>
-            <li><a href="services.html#bridge-brain">Bridge Brain（社内ナレッジAI）</a></li>
-            <li><a href="services.html#bridge-connect">Bridge Connect（システム連携）</a></li>
-            <li><a href="services.html#faq">よくあるご質問（FAQ）</a></li>
+            <li><a href="services.html#service1" class="footer-nav-link">業務自動化AIエージェント</a></li>
+            <li><a href="services.html#service2" class="footer-nav-link">社内ナレッジ活用AI</a></li>
+            <li><a href="services.html#service3" class="footer-nav-link">システム連携・フロー自動化</a></li>
+            <li><a href="services.html#comparison" class="footer-nav-link">サービス機能比較</a></li>
           </ul>
         </div>
 
-        <div>
-          <h4 class="footer-heading">企業・採用</h4>
+        <div class="footer-nav-col">
+          <h3 class="footer-nav-title">企業情報</h3>
           <ul class="footer-nav-list">
-            <li><a href="company.html">会社概要</a></li>
-            <li><a href="company.html#message">代表メッセージ</a></li>
-            <li><a href="company.html#security">セキュリティ方針</a></li>
-            <li><a href="recruit.html">採用情報</a></li>
+            <li><a href="company.html" class="footer-nav-link">会社概要・代表挨拶</a></li>
+            <li><a href="company.html#mission" class="footer-nav-link">ミッション・価値観</a></li>
+            <li><a href="careers.html" class="footer-nav-link">採用情報</a></li>
+            <li><a href="index.html#cases" class="footer-nav-link">導入事例</a></li>
           </ul>
         </div>
 
-        <div>
-          <h4 class="footer-heading">お問い合わせ</h4>
+        <div class="footer-nav-col">
+          <h3 class="footer-nav-title">サポート・お問い合わせ</h3>
           <ul class="footer-nav-list">
-            <li><a href="contact.html">AI導入に関するご相談</a></li>
-            <li><a href="contact.html?type=download">サービス資料ダウンロード</a></li>
-            <li><a href="contact.html?type=partner">パートナー提携について</a></li>
-            <li><a href="contact.html">プライバシーポリシー</a></li>
+            <li><a href="contact.html" class="footer-nav-link">AI導入のご相談</a></li>
+            <li><a href="contact.html?type=doc" class="footer-nav-link btn-download-doc">サービス資料請求</a></li>
+            <li><a href="privacy.html" class="footer-nav-link">プライバシーポリシー</a></li>
+            <li><a href="privacy.html#security" class="footer-nav-link">情報セキュリティ基本方針</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 NextBridge Inc. All rights reserved. （本サイトは架空企業の制作デモです）</p>
+        <p class="copyright">&copy; 2026 NextBridge Inc. All rights reserved. (Demo Corporate Site)</p>
+        <div class="footer-legal-links">
+          <a href="privacy.html" class="footer-legal-link">プライバシーポリシー</a>
+          <a href="privacy.html#security" class="footer-legal-link">セキュリティ基本方針</a>
+        </div>
       </div>
     </div>
   </footer>

@@ -1,179 +1,243 @@
 /**
- * NextBridge コーポレートサイト メインスクリプト
- * 
- * 主な機能:
- * 1. スクロールに応じた固定ヘッダーのスタイル切り替え
- * 2. モバイル用ハンバーガーメニューの開閉制御
- * 3. FAQ（よくある質問）のアコーディオン開閉
- * 4. お問い合わせフォームのバリデーション＆送信デモモーダル表示
- * 5. スムーズスクロール
+ * ==========================================================================
+ * NextBridge コーポレートサイト メインスクリプト (main.js)
+ * 【機能一覧】
+ * 1. スクロール連動ヘッダー（縮小・背景ブラー）
+ * 2. モバイルハンバーガーメニューの開閉制御（アクセシビリティ対応）
+ * 3. Intersection Observer によるスクロールフェードインアニメーション
+ * 4. 実績・数値セクションの滑らかなカウントアップ演出
+ * 5. FAQアコーディオンの開閉制御
+ * 6. 資料ダウンロードシミュレーション
+ * ==========================================================================
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // ----------------------------------------------------
-  // 1. スクロール連動ヘッダー (一定量スクロールで影を追加)
-  // ----------------------------------------------------
+  // 1. スクロール連動ヘッダーの制御
+  initHeaderScroll();
+
+  // 2. モバイルナビゲーション（ハンバーガーメニュー）
+  initMobileMenu();
+
+  // 3. スクロール連動のフェードインアニメーション
+  initScrollAnimations();
+
+  // 4. 実績数値のカウントアップ演出
+  initNumberCountUp();
+
+  // 5. FAQアコーディオン
+  initFaqAccordion();
+
+  // 6. 資料ダウンロードボタンの挙動制御
+  initDownloadButtons();
+});
+
+/**
+ * 1. ヘッダーのスクロール検知処理
+ * ページを少しスクロールしたらヘッダーの高さを縮め、影を濃くします
+ */
+function initHeaderScroll() {
   const header = document.querySelector('.site-header');
-  if (header) {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        header.classList.add('is-scrolled');
-      } else {
-        header.classList.remove('is-scrolled');
-      }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // 初期状態の判定
-  }
+  if (!header) return;
 
-  // ----------------------------------------------------
-  // 2. モバイルハンバーガーメニュー開閉
-  // ----------------------------------------------------
-  const hamburgerBtn = document.querySelector('.hamburger-btn');
-  const mobileNav = document.querySelector('.mobile-nav');
+  const handleScroll = () => {
+    if (window.scrollY > 40) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  };
 
-  if (hamburgerBtn && mobileNav) {
-    const toggleMenu = () => {
-      const isExpanded = hamburgerBtn.getAttribute('aria-expanded') === 'true';
-      const newState = !isExpanded;
-      hamburgerBtn.setAttribute('aria-expanded', newState);
-      hamburgerBtn.classList.toggle('is-active', newState);
-      hamburgerBtn.classList.toggle('active', newState);
-      mobileNav.classList.toggle('is-open', newState);
-      mobileNav.classList.toggle('active', newState);
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll(); // 初期表示時にも判定
+}
 
-      // メニューオープン時に背景のスクロールを固定
-      if (newState) {
-        document.body.style.overflow = 'hidden';
-      } else {
-        document.body.style.overflow = '';
-      }
-    };
+/**
+ * 2. モバイルメニューの開閉制御
+ * スマートフォン・タブレット閲覧時のハンバーガーメニュー開閉、背景暗幕、
+ * キーボード操作（Escapeキー）、リサイズ時の自動リセットを制御します
+ */
+function initMobileMenu() {
+  const menuBtn = document.querySelector('.mobile-menu-btn');
+  const siteNav = document.querySelector('.site-nav');
+  if (!menuBtn || !siteNav) return;
 
-    const closeMenu = () => {
-      hamburgerBtn.setAttribute('aria-expanded', 'false');
-      hamburgerBtn.classList.remove('is-active', 'active');
-      mobileNav.classList.remove('is-open', 'active');
-      document.body.style.overflow = '';
-    };
+  // 背景暗幕（メニュー外タップで閉じる用）を動的に生成
+  const overlay = document.createElement('div');
+  overlay.className = 'mobile-nav-overlay';
+  overlay.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(overlay);
 
-    hamburgerBtn.addEventListener('click', toggleMenu);
+  // メニューの開閉状態を一元管理するヘルパー関数
+  const setMenuOpen = (isOpen) => {
+    siteNav.classList.toggle('is-open', isOpen);
+    menuBtn.classList.toggle('is-active', isOpen);
+    overlay.classList.toggle('is-visible', isOpen);
+    menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開閉する');
+    // 背景のスクロールを固定して誤操作を防ぐ
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  };
 
-    // モバイルナビ内のリンククリック時にメニューを閉じる
-    const mobileLinks = mobileNav.querySelectorAll('a');
-    mobileLinks.forEach(link => {
-      link.addEventListener('click', closeMenu);
-    });
+  menuBtn.addEventListener('click', () => {
+    const isCurrentlyOpen = siteNav.classList.contains('is-open');
+    setMenuOpen(!isCurrentlyOpen);
+  });
 
-    // Escapeキーでメニューを閉じる
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && hamburgerBtn.getAttribute('aria-expanded') === 'true') {
-        closeMenu();
-      }
-    });
+  // 背景暗幕をタップしたらメニューを閉じる
+  overlay.addEventListener('click', () => {
+    setMenuOpen(false);
+  });
 
-    // 画面サイズがPC幅にリサイズされたら閉じる
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 992 && hamburgerBtn.getAttribute('aria-expanded') === 'true') {
-        closeMenu();
-      }
-    });
-  }
+  // Escapeキーでメニューを閉じる（キーボード操作のアクセシビリティ配慮）
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && siteNav.classList.contains('is-open')) {
+      setMenuOpen(false);
+      menuBtn.focus();
+    }
+  });
 
-  // ----------------------------------------------------
-  // 3. FAQアコーディオン開閉制御
-  // ----------------------------------------------------
-  const accordionTriggers = document.querySelectorAll('.accordion-trigger');
-  accordionTriggers.forEach(trigger => {
-    trigger.addEventListener('click', () => {
-      const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
-      const content = trigger.nextElementSibling;
+  // 画面幅がPCサイズ（1025px以上）に広がったら開いていたメニューを自動リセット
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1024 && siteNav.classList.contains('is-open')) {
+      setMenuOpen(false);
+    }
+  });
 
-      // クリックされた項目の開閉を切り替え
-      trigger.setAttribute('aria-expanded', !isExpanded);
-      if (content) {
-        if (!isExpanded) {
-          content.style.maxHeight = content.scrollHeight + 'px';
-        } else {
-          content.style.maxHeight = '0px';
-        }
+  // メニュー内のリンクやボタンをクリックしたときにメニューを閉じる
+  const navLinks = siteNav.querySelectorAll('.nav-link, .btn');
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (siteNav.classList.contains('is-open')) {
+        setMenuOpen(false);
       }
     });
   });
+}
 
-  // ----------------------------------------------------
-  // 4. お問い合わせフォーム送信デモ処理 & バリデーション
-  // ----------------------------------------------------
-  const contactForm = document.getElementById('contactForm');
-  const modal = document.getElementById('demoModal');
-  const modalCloseBtn = document.getElementById('modalCloseBtn');
+/**
+ * 3. スクロール連動フェードイン（Intersection Observer）
+ * 画面内に要素が入ってきたタイミングで .is-visible クラスを付与し、ふわりと表示させます
+ */
+function initScrollAnimations() {
+  const animatedElements = document.querySelectorAll('.fade-up');
+  if (!animatedElements.length) return;
 
-  if (contactForm && modal) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
+  // 動きを減らす設定（prefers-reduced-motion）の場合は即時表示
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) {
+    animatedElements.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
 
-      // 簡易バリデーション (ブラウザ標準 + 必須チェック)
-      if (!contactForm.checkValidity()) {
-        contactForm.reportValidity();
-        return;
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target); // 一度表示したら監視を解除して軽量化
       }
-
-      // 送信成功デモモーダルを表示
-      modal.classList.add('is-open');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
     });
+  }, {
+    root: null,
+    rootMargin: '0px 0px -60px 0px', // 画面下部から60px手前で発火
+    threshold: 0.1
+  });
 
-    // モーダルを閉じる
-    const closeModal = () => {
-      modal.classList.remove('is-open');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      contactForm.reset(); // フォームをリセット
-    };
+  animatedElements.forEach(el => observer.observe(el));
+}
 
-    if (modalCloseBtn) {
-      modalCloseBtn.addEventListener('click', closeModal);
+/**
+ * 4. 実績数値のカウントアップ演出
+ * 数値が画面内に入った時に、0から目標の数値までなめらかに増加させます
+ */
+function initNumberCountUp() {
+  const statElements = document.querySelectorAll('.stat-count');
+  if (!statElements.length) return;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const countUp = (element) => {
+    const target = parseFloat(element.getAttribute('data-target'));
+    const isDecimal = target % 1 !== 0;
+    const duration = 1600; // アニメーション時間（ミリ秒）
+    const frameRate = 1000 / 60;
+    const totalFrames = Math.round(duration / frameRate);
+    let frame = 0;
+
+    if (prefersReducedMotion) {
+      element.textContent = isDecimal ? target.toFixed(1) : target;
+      return;
     }
 
-    // モーダルの背景クリックで閉じる
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        closeModal();
+    const counter = setInterval(() => {
+      frame++;
+      // イージング関数（終わりに近づくほど減速するease-out）
+      const progress = frame / totalFrames;
+      const easeOut = 1 - Math.pow(1 - progress, 3);
+      const current = target * easeOut;
+
+      element.textContent = isDecimal ? current.toFixed(1) : Math.round(current);
+
+      if (frame === totalFrames) {
+        clearInterval(counter);
+        element.textContent = isDecimal ? target.toFixed(1) : target;
+      }
+    }, frameRate);
+  };
+
+  const statObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        countUp(entry.target);
+        obs.unobserve(entry.target);
       }
     });
-  }
+  }, { threshold: 0.1 });
 
-  // ----------------------------------------------------
-  // 5. ページ内リンクのスムーズスクロール
-  // ----------------------------------------------------
-  const anchorLinks = document.querySelectorAll('a[href^="#"]');
-  anchorLinks.forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      const targetId = this.getAttribute('href');
-      if (targetId === '#' || targetId === '') return;
-      
-      if (targetId === '#top') {
-        e.preventDefault();
-        window.scrollTo({
-          top: 0,
-          behavior: 'smooth'
-        });
+  statElements.forEach(el => statObserver.observe(el));
+}
+
+/**
+ * 5. FAQアコーディオン開閉
+ */
+function initFaqAccordion() {
+  const faqItems = document.querySelectorAll('.faq-item');
+  if (!faqItems.length) return;
+
+  faqItems.forEach(item => {
+    const questionBtn = item.querySelector('.faq-question');
+    if (!questionBtn) return;
+
+    questionBtn.addEventListener('click', () => {
+      const isActive = item.classList.contains('active');
+
+      // 他の項目を閉じる場合は以下を有効化（今回は複数同時展開も可能な親切仕様）
+      // faqItems.forEach(other => other !== item && other.classList.remove('active'));
+
+      item.classList.toggle('active');
+      questionBtn.setAttribute('aria-expanded', !isActive ? 'true' : 'false');
+    });
+  });
+}
+
+/**
+ * 6. 資料ダウンロードボタンの挙動制御
+ * デモ用PDF資料のダウンロード、または即座に案内モーダルを表示する安全設計
+ */
+function initDownloadButtons() {
+  const downloadBtns = document.querySelectorAll('.btn-download-doc');
+  downloadBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      // 現在のページが既にcontact.htmlの場合はフォームへのスクロール等に委ねる
+      if (window.location.pathname.endsWith('contact.html')) {
         return;
       }
-
-      const targetElement = document.querySelector(targetId);
-      if (targetElement) {
-        e.preventDefault();
-        const headerOffset = 80; // 固定ヘッダーの高さ分オフセット
-        const elementPosition = targetElement.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
+      e.preventDefault();
+      const choice = confirm("NextBridge サービス概要資料（デモ用PDF）を今すぐ開きますか？\n\n【OK】: デモ用PDFを直接表示\n【キャンセル】: お問い合わせ・資料請求フォームへ移動");
+      if (choice) {
+        window.open('assets/docs/NextBridge_Service_Overview_Demo.pdf', '_blank');
+      } else {
+        window.location.href = 'contact.html?type=doc';
       }
     });
   });
-});
+}

@@ -1,0 +1,106 @@
+/* ==========================================================================
+   NextBridge コーポレートサイト アニメーション定義 (animations.css)
+   【設計方針】
+   - 過度な装飾や派手な演出を避け、テック企業らしい「整然とした知的な動き」
+   - プロダクト画面でのパルス、データフローの微細な明滅、UIの自然な推移
+   - prefers-reduced-motion による配慮
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 控えめなパルス＆稼働ステータス表現
+   -------------------------------------------------------------------------- */
+@keyframes statusPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.status-dot-active {
+  animation: statusPulse 2s infinite ease-out;
+}
+
+/* --------------------------------------------------------------------------
+   2. データストリーム＆フローの微細な流動アニメーション
+   ※AIがバックグラウンドで安全かつ迅速にデータ処理している様子を表現
+   -------------------------------------------------------------------------- */
+@keyframes flowLine {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.flow-path {
+  stroke-dasharray: 8 4;
+  animation: flowLine 20s linear infinite;
+}
+
+/* 浮遊するUIカードの繊細なフロート（揺らぎ） */
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.floating-element {
+  animation: subtleFloat 6s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   3. プロダクトUI内のプログレス・インジケーター
+   -------------------------------------------------------------------------- */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.glow-indicator {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   4. ローディングスピナー（フォーム送信時）
+   -------------------------------------------------------------------------- */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #FFFFFF;
+  animation: spin 0.8s linear infinite;
+}
+
+/* --------------------------------------------------------------------------
+   5. prefers-reduced-motion（視覚的配慮）
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .status-dot-active,
+  .flow-path,
+  .floating-element,
+  .glow-indicator,
+  .spinner {
+    animation: none !important;
+  }
+}

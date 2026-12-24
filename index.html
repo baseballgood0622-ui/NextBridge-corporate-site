@@ -3,676 +3,905 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NextBridge（ネクストブリッジ） | エンタープライズ向け伴走型AIエージェント自動化支援</title>
-  <meta name="description" content="NextBridgeは、大企業・エンタープライズ企業の業務自動化を一貫して支援するAIパートナーです。ツールの導入で終わらせず、業務の棚卸しから独自AIエージェントの設計、導入、定着・継続改善まで専任コンサルタントが伴走します。">
-  
-  <!-- Google Fonts: Zen Kaku Gothic Antique, Inter -->
+  <!-- 検索エンジン・SNS共有向けメタ情報（SEO対策・サイト概要） -->
+  <title>NextBridge | AIエージェントによる企業の業務自動化・伴走支援ソリューション</title>
+  <meta name="description" content="NextBridgeは、大企業・エンタープライズ向けのAIエージェント導入・業務自動化ソリューションを提供。業務分析からAI設計、導入、運用後の継続改善まで一貫して伴走支援します。">
+  <!-- Webフォント（Plus Jakarta Sans / Noto Sans JP 900 Black：迫力と訴求力の最大化）読み込み -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Kaku+Gothic+Antique:wght@400;500;700&display=swap" rel="stylesheet">
-  
-  <!-- メインスタイルシート -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- スタイルシート読み込み -->
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
 </head>
 <body>
 
-  <!-- ====================================================
-       1. 共通ヘッダー (サイト全体のナビゲーション)
-       ==================================================== -->
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="index.html" class="site-logo" aria-label="NextBridge トップページ">
-        <span class="logo-symbol">NB</span>
-        Next<span>Bridge</span>
+  <!-- ======================================================================
+       共通ヘッダー（ナビゲーションバー）
+       ====================================================================== -->
+  <header class="site-header" role="banner">
+    <div class="container header-container">
+      <!-- 企業ロゴ -->
+      <a href="index.html" class="site-logo" aria-label="NextBridge ホームへ">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#1B2A4A"/>
+          <path d="M10 26V10L18 20L26 10V26" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="20" r="3" fill="#60A5FA"/>
+        </svg>
+        <span>Next<span class="logo-accent">Bridge</span></span>
       </a>
 
-      <!-- PC向けナビゲーション -->
-      <nav class="desktop-nav" aria-label="メインナビゲーション">
-        <ul class="nav-links">
-          <li><a href="#top">ホーム</a></li>
-          <li><a href="services.html">サービス紹介</a></li>
-          <li><a href="#case-studies">導入事例</a></li>
-          <li><a href="company.html">会社概要</a></li>
-          <li><a href="recruit.html">採用情報</a></li>
+      <!-- デスクトップ＆モバイルナビゲーション -->
+      <nav class="site-nav" role="navigation" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active" aria-current="page">ホーム</a></li>
+          <li><a href="services.html" class="nav-link">サービス紹介</a></li>
+          <li><a href="#cases" class="nav-link">導入事例</a></li>
+          <li><a href="company.html" class="nav-link">会社概要</a></li>
+          <li><a href="careers.html" class="nav-link">採用情報</a></li>
         </ul>
-        <div class="header-cta-group">
-          <a href="contact.html?type=download" class="btn btn-outline">資料ダウンロード</a>
-          <a href="contact.html" class="btn btn-primary">無料相談・お問い合わせ</a>
+
+        <!-- モバイル表示時のアクションボタン -->
+        <div class="header-actions-mobile" style="display: none;">
+          <a href="contact.html?type=doc" class="btn btn-secondary btn-sm btn-download-doc">資料ダウンロード</a>
+          <a href="contact.html" class="btn btn-primary btn-sm">お問い合わせ</a>
         </div>
       </nav>
 
-      <!-- モバイル用ハンバーガーメニューボタン -->
-      <button class="hamburger-btn" type="button" aria-label="メニューを開く" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
+      <!-- ヘッダー右側のアクションボタン（PC表示時） -->
+      <div class="header-actions">
+        <a href="contact.html?type=doc" class="btn btn-secondary btn-sm btn-download-doc">
+          <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          資料ダウンロード
+        </a>
+        <a href="contact.html" class="btn btn-primary btn-sm">
+          お問い合わせ
+          <svg class="icon icon-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- モバイルメニュー開閉ボタン（ハンバーガーアイコン） -->
+      <button type="button" class="mobile-menu-btn" aria-label="メニューを開閉する" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
       </button>
     </div>
   </header>
 
-  <!-- モバイル用スライドインナビゲーション -->
-  <div class="mobile-nav" aria-label="モバイルナビゲーション">
-    <div class="mobile-nav-inner">
-      <ul class="mobile-nav-links">
-        <li><a href="#top">ホーム</a></li>
-        <li><a href="services.html">サービス紹介</a></li>
-        <li><a href="#case-studies">導入事例</a></li>
-        <li><a href="company.html">会社概要</a></li>
-        <li><a href="recruit.html">採用情報</a></li>
-      </ul>
-      <div class="mobile-cta-group">
-        <a href="contact.html?type=download" class="btn btn-outline">サービス資料を請求する</a>
-        <a href="contact.html" class="btn btn-primary">AI導入について相談する</a>
-      </div>
-    </div>
-  </div>
-
-  <main>
-    <!-- ====================================================
-         2. ファーストビュー (ヒーローセクション)
-         ==================================================== -->
-    <section class="hero-section" id="top">
-      <div class="container">
-        <div class="hero-container-centered">
-          <div class="badge-pill mb-16">
-            <span class="status-indicator"></span>
-            エンタープライズ特化型 AIエージェント伴走支援
+  <main id="main-content">
+    <!-- ======================================================================
+         5-2. ファーストビュー（ヒーローセクション）- 圧倒的数字と力強いフォントで訴求
+         ====================================================================== -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="hero-bg-network" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <!-- 左側：訴求テキスト＆実績キラー数値 -->
+        <div class="hero-content fade-up is-visible">
+          <!-- わかりやすい日本語ステータスバッジ（続々大企業様増加中） -->
+          <div class="hero-badge">
+            <span class="status-dot status-dot-active"></span>
+            <span>続々、大企業様での導入が増加中！</span>
           </div>
-          <h1 class="hero-title">
-            <span class="nowrap-block">AIとともに、</span><span class="nowrap-block">企業の働き方を</span><br class="pc-only">
-            <span class="nowrap-block"><span>次のステージへ。</span></span>
+
+          <!-- メインキャッチコピー（変な改行を防ぐインラインブロックレイアウト） -->
+          <h1 id="hero-heading" class="hero-title">
+            <span style="display: inline-block;">めんどうな手作業は、</span><br>
+            <span class="highlight-blue" style="display: inline-block;">すべてAIにおまかせ。</span>
           </h1>
+
+          <!-- サブコピー（PC画面では文節揃え、スマホ画面では自然に折り返すレスポンシブ設計） -->
           <p class="hero-description">
-            NextBridgeは、単なるAIツールの提供にとどまりません。現場の業務棚卸しから独自AIエージェントの設計・導入、そして現場定着まで、専任コンサルタントがゼロから徹底伴走。大企業の複雑な業務変革を、確実な成果へと導きます。
+            <span class="hero-phrase">請求書の照合、データの打ち込み、社内の質問対応。</span><br class="pc-only-br">
+            <span class="hero-phrase">これまで人の手で何時間もかかっていた作業を、賢いAIが代わりに自動で終わらせます。</span><br class="pc-only-br">
+            <span class="hero-phrase">ツールを渡すだけでなく、貴社のやり方に合わせて私たちが一緒に作って育てます。</span>
           </p>
 
-          <!-- アクション喚起ボタン（CTA） -->
-          <div class="hero-cta-buttons">
-            <a href="contact.html" class="btn btn-primary btn-lg">AI導入について相談する（無料）</a>
-            <a href="contact.html?type=download" class="btn btn-outline btn-lg">サービス資料をダウンロード</a>
+          <!-- 2大CTAボタン（アクション導線） -->
+          <div class="hero-cta-group">
+            <a href="contact.html" class="btn btn-primary btn-lg">
+              無料相談・デモを試してみる
+              <svg class="icon icon-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </a>
+            <a href="contact.html?type=doc" class="btn btn-outline-white btn-lg btn-download-doc">
+              <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+              </svg>
+              3分でわかるサービス資料
+            </a>
           </div>
 
-          <!-- 信頼性を担保する実績・特徴バッジ -->
-          <div class="hero-stats-badge">
-            <div class="hero-stat-item">
-              <span class="number">120<span>+社</span></span>
-              <span class="label">エンタープライズ導入支援※</span>
+          <!-- 【新設】ファーストビューに堂々と盛り込んだ3大キラー数値 -->
+          <div class="hero-stats-strip">
+            <div class="hero-stat-pill">
+              <div class="pill-number">
+                <span class="stat-count" data-target="72">72</span><span class="pill-unit">% 削減</span>
+              </div>
+              <div class="pill-label">対象作業の工数削減</div>
             </div>
-            <div class="hero-stat-item">
-              <span class="number">98.2<span>%</span></span>
-              <span class="label">導入後プロジェクト継続率※</span>
+
+            <div class="hero-stat-pill">
+              <div class="pill-number">
+                <span class="stat-count" data-target="120">120</span><span class="pill-unit">社 突破</span>
+              </div>
+              <div class="pill-label">大手企業での導入実績</div>
             </div>
-            <div class="hero-stat-item">
-              <span class="number">0<span>から</span></span>
-              <span class="label">専門知識不要で徹底伴走</span>
+
+            <div class="hero-stat-pill">
+              <div class="pill-number">
+                <span class="stat-count" data-target="99.2">99.2</span><span class="pill-unit">%</span>
+              </div>
+              <div class="pill-label">現場での継続利用率</div>
             </div>
           </div>
-          <p style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 12px;">
-            ※掲載の数値はデモ検証用データです。
-          </p>
+
+          <!-- 信頼バッジ -->
+          <div class="hero-trust-indicators" style="margin-top: 16px; padding-top: 14px;">
+            <div class="trust-item">
+              <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+              <span>社内データを外部AIに学習させない安全設計</span>
+            </div>
+            <div class="trust-item">
+              <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+              <span>専任エンジニアが毎月改善をサポート</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：サイバーUIダッシュボード画面（高解像度ダークグラスモーフィズム） -->
+        <div class="hero-visual-area fade-up is-visible" style="position: relative;">
+          <div class="hero-visual-card">
+            <!-- UIウィンドウバー（リアルタイム稼働中を削除し「続々大企業様増加中」へ変更） -->
+            <div class="card-header-bar">
+              <div class="window-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span class="window-title">NextBridge 業務管理ダッシュボード</span>
+              <span class="hero-card-badge">続々大企業様増加中</span>
+            </div>
+
+            <!-- UIコンテンツモック（ダークサイバー調SVG描画・文字サイズと余白を最適化） -->
+            <div class="card-body-content">
+              <svg viewBox="0 0 520 340" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- 背景パネル -->
+                <rect width="520" height="340" fill="#0F172A" rx="8"/>
+                
+                <!-- 上段KPIパネル 3列 -->
+                <rect x="16" y="16" width="150" height="64" rx="6" fill="#1E293B" stroke="#334155"/>
+                <text x="28" y="36" fill="#94A3B8" font-size="11" font-weight="600">おまかせ中の業務数</text>
+                <text x="28" y="62" fill="#FFFFFF" font-size="20" font-weight="800">48 <tspan font-size="11" fill="#34D399">件 稼働</tspan></text>
+
+                <rect x="182" y="16" width="150" height="64" rx="6" fill="#1E293B" stroke="#334155"/>
+                <text x="194" y="36" fill="#94A3B8" font-size="11" font-weight="600">今月の自動処理件数</text>
+                <text x="194" y="62" fill="#FFFFFF" font-size="20" font-weight="800">142,800 <tspan font-size="10" fill="#94A3B8">件</tspan></text>
+
+                <rect x="348" y="16" width="156" height="64" rx="6" fill="#1E293B" stroke="#3B82F6"/>
+                <text x="360" y="36" fill="#93C5FD" font-size="11" font-weight="600">削減できた手作業時間</text>
+                <text x="360" y="62" fill="#60A5FA" font-size="20" font-weight="800">3,420 <tspan font-size="10" fill="#60A5FA">時間/月</tspan></text>
+
+                <!-- 中段：ワークフロー連携図解 -->
+                <rect x="16" y="96" width="488" height="130" rx="8" fill="#172554" stroke="#1E3A8A"/>
+                <text x="30" y="120" fill="#93C5FD" font-size="12" font-weight="700">自動処理の流れ（全社システム連携）</text>
+                
+                <!-- システムノード1 -->
+                <rect x="30" y="136" width="100" height="64" rx="6" fill="#1E293B" stroke="#475569"/>
+                <text x="42" y="162" fill="#F8FAFC" font-size="11" font-weight="700">社内システム</text>
+                <text x="42" y="182" fill="#94A3B8" font-size="9">請求書・注文データ</text>
+
+                <!-- データ連携ストリーム線（動的アニメーション） -->
+                <path d="M130 168 H185" stroke="#60A5FA" stroke-width="2" class="flow-path"/>
+                <polygon points="185,168 177,164 177,172" fill="#60A5FA"/>
+
+                <!-- システムノード2: NextBridge AI Core -->
+                <rect x="185" y="130" width="150" height="76" rx="8" fill="#2563EB" filter="drop-shadow(0 0 12px rgba(59,130,246,0.6))"/>
+                <circle cx="205" cy="154" r="6" fill="#34D399" class="status-dot-active"/>
+                <text x="218" y="158" fill="#FFFFFF" font-size="11" font-weight="700">NextBridge AI</text>
+                <text x="200" y="180" fill="#DBEAFE" font-size="9">内容確認・金額突合・自動入力</text>
+                <text x="200" y="194" fill="#FFFFFF" font-size="8" font-weight="700">自動化成功率: 99.8%</text>
+
+                <!-- データ連携ストリーム線2 -->
+                <path d="M335 168 H390" stroke="#60A5FA" stroke-width="2" class="flow-path"/>
+                <polygon points="390,168 382,164 382,172" fill="#60A5FA"/>
+
+                <!-- システムノード3 -->
+                <rect x="390" y="136" width="100" height="64" rx="6" fill="#1E293B" stroke="#475569"/>
+                <text x="402" y="162" fill="#F8FAFC" font-size="11" font-weight="700">会計ソフト / Slack</text>
+                <text x="402" y="182" fill="#94A3B8" font-size="9">自動記帳・完了報告</text>
+
+                <!-- 下段：直近の実行ログ（文字の端切れをなくしたスッキリ表記） -->
+                <rect x="16" y="240" width="488" height="84" rx="6" fill="#1E293B" stroke="#334155"/>
+                <text x="30" y="260" fill="#94A3B8" font-size="10" font-weight="600">最新の自動処理ログ</text>
+                
+                <circle cx="36" cy="280" r="3" fill="#34D399"/>
+                <text x="48" y="283" fill="#E2E8F0" font-size="10">10:42:15 [経理] 請求書128件の照合完了 ➡ 会計ソフトへ自動記帳済</text>
+                
+                <circle cx="36" cy="302" r="3" fill="#60A5FA"/>
+                <text x="48" y="305" fill="#E2E8F0" font-size="10">10:41:50 [ナレッジ] 営業提案書の下書きを作成完了 (所要1.2秒)</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 浮遊する実績ハイライトバッジ -->
+          <div class="floating-kpi-badge floating-element">
+            <div class="kpi-num">-72%</div>
+            <div class="kpi-label">
+              <strong>定型反復工数の削減実績</strong><br>
+              平均2.4週間で本番稼働
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ====================================================
-         3. 顧客の課題提起 (ペインポイント)
-         ==================================================== -->
-    <section class="section section-gray">
+    <!-- ======================================================================
+         5-3. 問題提起 vs 解決策（Before vs After の劇的対比）
+         ====================================================================== -->
+    <section class="section section-bg-light" aria-labelledby="problem-heading">
       <div class="container">
-        <div class="section-header">
-          <div class="badge-pill mb-16">CHALLENGES</div>
-          <h2 class="section-title">大企業が直面する、「AI導入の壁」</h2>
+        <div class="section-header fade-up">
+          <span class="section-tag" style="background: #FEE2E2; color: #DC2626;">Problem & Solution</span>
+          <h2 id="problem-heading" class="section-title">
+            なぜ、貴社のAI推進は進まないのか？<br>
+            <span style="color: var(--color-accent);">現場のリアルな課題と、NextBridgeの解答</span>
+          </h2>
           <p class="section-subtitle">
-            多くの企業がAIの可能性を感じながらも、現場の定着や明確な投資対効果（ROI）を得られずに悩んでいます。御社でもこのような課題を抱えていませんか？
+            「ツールを配ったが誰も使わない」「手作業が減らない」——その原因と根本的な解決策をお見せします。
           </p>
         </div>
 
-        <div class="grid grid-3">
-          <div class="card problem-card">
-            <span class="problem-number">01</span>
-            <span class="card-index-tag">RESOURCE / 工数削減の課題</span>
-            <h3 class="card-title">定型業務に追われ、付加価値業務に集中できない</h3>
-            <p class="card-desc">
-              見積作成、伝票起票、データ集計など、ルール化されているはずの作業に膨大な工数が奪われ、本来注力すべき戦略立案や顧客対応が後回しになっている。
-            </p>
+        <div class="comparison-container">
+          <!-- 対比1: 定型作業の肥大化 -->
+          <div class="contrast-card fade-up">
+            <div class="contrast-before">
+              <span class="contrast-badge-before">❌ よくある現場の悲鳴 (Before)</span>
+              <h3 class="contrast-title-before">毎月の請求書チェックと手入力で深夜残業</h3>
+              <p class="contrast-desc-before">
+                PDFや紙の伝票を目で見ながら、手作業で社内ソフトに打ち込む毎月。月末は確認ミスと手直しの連続で現場が疲れ果てている。
+              </p>
+            </div>
+            <div class="contrast-arrow" aria-hidden="true">
+              <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </div>
+            <div class="contrast-after">
+              <span class="contrast-badge-after">⭕ NextBridgeの解決策 (After)</span>
+              <h3 class="contrast-title-after">バラバラな形の書類もAIが読み取り、自動で入力</h3>
+              <p class="contrast-desc-after">
+                会社ごとに書式が違う請求書もAIが自動で見分け、金額をチェックして会計ソフトに直接入力。担当者は確認ボタンを押すだけで終わります。
+              </p>
+              <div>
+                <span class="contrast-kpi-highlight">成果：手作業にかかる時間 85% 削減・打ち込みミス ゼロ</span>
+              </div>
+            </div>
           </div>
 
-          <div class="card problem-card">
-            <span class="problem-number">02</span>
-            <span class="card-index-tag">SILO / 情報分断の課題</span>
-            <h3 class="card-title">システムや社内ナレッジが部署ごとにサイロ化している</h3>
-            <p class="card-desc">
-              部署ごとに利用するツールや保管場所がバラバラで、「必要な情報がどこにあるか分からない」「属人化して他メンバーが対応できない」状況が頻発している。
-            </p>
+          <!-- 対比2: ツールの墓場・現場定着しない -->
+          <div class="contrast-card fade-up">
+            <div class="contrast-before">
+              <span class="contrast-badge-before">❌ よくある現場の悲鳴 (Before)</span>
+              <h3 class="contrast-title-before">高いAIを契約したが「使い方が分からず」放置</h3>
+              <p class="contrast-desc-before">
+                会社から「AIを使え」と言われたが、指示のコツ（プロンプト）が難しく一部の人しか使っていない。毎月の利用料だけが無駄に消えている。
+              </p>
+            </div>
+            <div class="contrast-arrow" aria-hidden="true">
+              <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </div>
+            <div class="contrast-after">
+              <span class="contrast-badge-after">⭕ NextBridgeの解決策 (After)</span>
+              <h3 class="contrast-title-after">いつもの社内チャット（SlackやTeams）で話しかけるだけ</h3>
+              <p class="contrast-desc-after">
+                新しいソフトを覚える必要はありません。普段のチャットで「〇〇の申請方法は？」と聞くだけで、会社のルールや過去資料からすぐ答えを出してくれます。
+              </p>
+              <div>
+                <span class="contrast-kpi-highlight">成果：社員の利用率 98% 達成・問い合わせ回答時間 72% 短縮</span>
+              </div>
+            </div>
           </div>
 
-          <div class="card problem-card">
-            <span class="problem-number">03</span>
-            <span class="card-index-tag">STRATEGY / 推進方針の課題</span>
-            <h3 class="card-title">AIを導入したいが、何から手をつけるべきか分からない</h3>
-            <p class="card-desc">
-              経営陣からAI推進の号令は出るものの、「現場のどの業務が自動化に向いているか」「セキュリティ基準をどうクリアするか」の判断がつかず進まない。
-            </p>
-          </div>
-
-          <div class="card problem-card">
-            <span class="problem-number">04</span>
-            <span class="card-index-tag">OPERATION / 現場定着の課題</span>
-            <h3 class="card-title">AIツールを契約したが、現場で使われず形骸化している</h3>
-            <p class="card-desc">
-              汎用的なチャットAIを契約したものの、現場業務に直結したプロンプト設計や教育が行われず、数ヶ月後には一部のメンバーしか使わなくなってしまった。
-            </p>
-          </div>
-
-          <div class="card problem-card">
-            <span class="problem-number">05</span>
-            <span class="card-index-tag">METRICS / 効果測定の課題</span>
-            <h3 class="card-title">導入後の費用対効果（ROI）が測定できない</h3>
-            <p class="card-desc">
-              AIによってどれだけの工数削減や品質向上が図られたのかを数値化できず、追加投資や他部署への展開に向けた社内承認が得られない。
-            </p>
-          </div>
-
-          <div class="card problem-card">
-            <span class="problem-number">06</span>
-            <span class="card-index-tag">GOVERNANCE / セキュリティの課題</span>
-            <h3 class="card-title">セキュリティ・ガバナンスへの懸念が拭えない</h3>
-            <p class="card-desc">
-              機密情報や個人情報の漏洩リスク、知的財産権の懸念など、エンタープライズ企業として必須のセキュリティ基準を満たせているか確信が持てない。
-            </p>
+          <!-- 対比3: システムのサイロ化・データ分断 -->
+          <div class="contrast-card fade-up">
+            <div class="contrast-before">
+              <span class="contrast-badge-before">❌ よくある現場の悲鳴 (Before)</span>
+              <h3 class="contrast-title-before">部署ごとにソフトが違い、毎日データのコピペ作業</h3>
+              <p class="contrast-desc-before">
+                営業ソフトと会計ソフトがつながっておらず、毎日データをダウンロードしては別のソフトへ手で貼り付け。時間もかかりミスも起きやすい。
+              </p>
+            </div>
+            <div class="contrast-arrow" aria-hidden="true">
+              <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </div>
+            <div class="contrast-after">
+              <span class="contrast-badge-after">⭕ NextBridgeの解決策 (After)</span>
+              <h3 class="contrast-title-after">ソフト同士を直結し、データを瞬時に自動で同期</h3>
+              <p class="contrast-desc-after">
+                「契約が決まった」「注文が入った」瞬間に、請求書の発行から在庫データの更新まで全ソフトが自動で連動。間のコピペ作業を完全になくします。
+              </p>
+              <div>
+                <span class="contrast-kpi-highlight">成果：システム間の時間ズレ ゼロ・データの貼り付けミス 0件</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ====================================================
-         4. NextBridgeの解決アプローチ (5ステップの伴走フロー)
-         ==================================================== -->
-    <section class="section">
+    <!-- ======================================================================
+         5-4. NextBridgeの解決アプローチ（成果直結の5ステップ）
+         ====================================================================== -->
+    <section class="section" aria-labelledby="approach-heading">
       <div class="container">
-        <div class="section-header">
-          <div class="badge-pill mb-16">OUR APPROACH</div>
-          <h2 class="section-title">ツール販売ではなく、「定着と成果」までをワンストップで</h2>
+        <div class="section-header fade-up">
+          <span class="section-tag">Implementation Roadmap</span>
+          <h2 id="approach-heading" class="section-title">導入から成果定着までの最短ロードマップ</h2>
           <p class="section-subtitle">
-            NextBridgeは、AIツールを納品して終わるベンダーではありません。業務の可視化から運用後の継続的改善まで、専任コンサルタントが貴社チームと一体となり伴走します。
+            「作って終わり」ではありません。業務分析から本番定着、毎月の改善まで専任チームが伴走します。
           </p>
         </div>
 
-        <div class="flow-steps">
-          <!-- Step 1 -->
-          <div class="flow-step-item">
-            <span class="flow-step-num">STEP 01</span>
-            <h3 class="flow-step-title">業務棚卸し・現状分析</h3>
-            <p class="flow-step-desc">
-              現場ヒアリングと業務ログ分析を通じて、どの業務がAI自動化に最も適しており、高い投資対効果（ROI）を生み出せるかを特定します。
-            </p>
+        <div class="approach-flow">
+          <div class="approach-step fade-up">
+            <span class="step-num">STEP 01</span>
+            <h3 class="step-title">業務分析・ROI試算</h3>
+            <p class="step-desc">手作業の工数を可視化し、優先して自動化すべき対象業務と費用対効果を算出。</p>
           </div>
 
-          <!-- Step 2 -->
-          <div class="flow-step-item">
-            <span class="flow-step-num">STEP 02</span>
-            <h3 class="flow-step-title">独自エージェント設計</h3>
-            <p class="flow-step-desc">
-              貴社の業務ルール、例外処理フロー、既存システム（ERP・CRM等）との連携仕様に合わせた専用のAIエージェントを設計します。
-            </p>
+          <div class="approach-step fade-up">
+            <span class="step-num">STEP 02</span>
+            <h3 class="step-title">要件設計・PoC検証</h3>
+            <p class="step-desc">閉域環境で実証実験を実施。現場の例外ルールへの適応精度を事前検証。</p>
           </div>
 
-          <!-- Step 3 -->
-          <div class="flow-step-item">
-            <span class="flow-step-num">STEP 03</span>
-            <h3 class="flow-step-title">実環境への導入・検証</h3>
-            <p class="flow-step-desc">
-              エンタープライズ基準の強固なセキュリティ（SOC2準拠・閉域網対応）のもと、現場のパイロット部門でPoC（概念実証）を実施します。
-            </p>
+          <div class="approach-step fade-up">
+            <span class="step-num">STEP 03</span>
+            <h3 class="step-title">安全導入・API連携</h3>
+            <p class="step-desc">既存のERP・SaaSと安全接続。現場への負担なく段階的に本番稼働へ移行。</p>
           </div>
 
-          <!-- Step 4 -->
-          <div class="flow-step-item">
-            <span class="flow-step-num">STEP 04</span>
-            <h3 class="flow-step-title">効果測定・定着化</h3>
-            <p class="flow-step-desc">
-              削減時間や処理エラー率をダッシュボードで可視化。現場担当者向けのハンズオン研修を実施し、誰もが迷わず使える状態を作ります。
-            </p>
+          <div class="approach-step fade-up">
+            <span class="step-num">STEP 04</span>
+            <h3 class="step-title">効果測定ダッシュボード</h3>
+            <p class="step-desc">処理件数・削減時間をリアルタイム可視化。ROIの確実な達成を確認。</p>
           </div>
 
-          <!-- Step 5 -->
-          <div class="flow-step-item">
-            <span class="flow-step-num">STEP 05</span>
-            <h3 class="flow-step-title">継続的なチューニング</h3>
-            <p class="flow-step-desc">
-              業務ルールの変更や制度改正、新たなシステム刷新に合わせて、AIエージェントのプロンプトと連携ロジックを継続的に改善します。
-            </p>
+          <div class="approach-step fade-up">
+            <span class="step-num">STEP 05</span>
+            <h3 class="step-title">月次チューニング・拡張</h3>
+            <p class="step-desc">現場からの要望や業務変更に応じて、毎月AIの精度向上と対象業務の拡大を実施。</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ====================================================
-         5. 3つのAIサービス
-         ==================================================== -->
-    <section class="section section-gray">
+    <!-- ======================================================================
+         5-5. 3つのAIサービス概要（情報を研ぎ澄まし文字量をスリム化）
+         ====================================================================== -->
+    <section class="section section-bg-light" id="services-overview" aria-labelledby="services-heading">
       <div class="container">
-        <div class="section-header">
-          <div class="badge-pill mb-16">SERVICES</div>
-          <h2 class="section-title">エンタープライズの生産性を革新する3つのサービス</h2>
+        <div class="section-header fade-up">
+          <span class="section-tag">Core Services</span>
+          <h2 id="services-heading" class="section-title">主要業務を自律化する3つのAIサービス</h2>
           <p class="section-subtitle">
-            企業の主要業務を網羅する3つのソリューションラインナップ。単体での導入はもちろん、シームレスな組み合わせによって全社的なDXを実現します。
+            貴社のシステム環境に溶け込み、人の手作業を最小化する実践的アーキテクチャ。
           </p>
         </div>
 
-        <div class="grid grid-3">
-          <!-- サービス 1 -->
-          <div class="card service-card" style="border-top: 5px solid #1551a3;">
-            <span class="service-index-tag" style="color: #1551a3;">SERVICE 01</span>
-            <div class="service-category" style="color: #1551a3; font-weight: 700;">業務特化型 AIエージェント</div>
-            <h3 class="card-title">Bridge Core</h3>
-            <p class="card-desc">
-              営業、経理、人事、カスタマーサポートなどの定型・反復業務を自律的に遂行するAIエージェント。人間の判断が必要な箇所だけをエスカレーションし、圧倒的な業務スピードを実現します。
-            </p>
-            <ul class="clean-feature-list">
-              <li>請求書・受発注データの自動突合・起票</li>
-              <li>一次問い合わせへの高精度な自動応答</li>
-              <li>社内申請・稟議書の入力不備自動チェック</li>
-            </ul>
-            <div class="card-action">
-              <a href="services.html#bridge-core" class="btn btn-outline" style="width: 100%; border-color: #1551a3; color: #1551a3;">詳細仕様・事例を見る</a>
+        <div class="services-list">
+          <!-- サービス1 -->
+          <article class="service-row fade-up">
+            <div class="service-text-content">
+              <span class="service-tag">Service 01 / 書類の自動処理</span>
+              <h3 class="service-name">書類チェック・自動入力AI</h3>
+              <p class="service-lead">
+                どんな形式の書類もAIが読み取り、会社のルールと照らし合わせてソフトへ自動入力。
+              </p>
+              <ul class="service-features-list">
+                <li class="service-feature-item">
+                  <span class="feature-check">✔</span>
+                  <span><strong>対象業務：</strong>請求書チェック、注文書の作成、契約内容の審査、経費の事前点検</span>
+                </li>
+                <li class="service-feature-item">
+                  <span class="feature-check">✔</span>
+                  <span><strong>安心の特長：</strong>書式が違っても自動で見分け、迷った例外ケースだけ人に確認</span>
+                </li>
+                <li class="service-feature-item">
+                  <span class="feature-check">✔</span>
+                  <span><strong>期待できる効果：</strong>手作業にかかる時間を <strong>60〜85% 削減</strong></span>
+                </li>
+              </ul>
+              <a href="services.html#service1" class="btn btn-secondary">
+                サービス詳細を見る
+                <svg class="icon icon-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </a>
             </div>
-          </div>
+            <div class="service-visual-box">
+              <svg viewBox="0 0 400 240" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="240" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <rect x="20" y="20" width="100" height="40" rx="4" fill="#EFF6FF" stroke="#93C5FD"/>
+                <text x="35" y="45" fill="#1D4ED8" font-size="12" font-weight="700">受領書類</text>
+                <path d="M120 40H170" stroke="#3B82F6" stroke-width="2" stroke-dasharray="4 2"/>
+                <rect x="170" y="15" width="180" height="90" rx="6" fill="#1B2A4A"/>
+                <text x="185" y="42" fill="#FFFFFF" font-size="12" font-weight="700">NextBridge AI</text>
+                <text x="185" y="65" fill="#93C5FD" font-size="10">・金額や項目を自動抽出</text>
+                <text x="185" y="85" fill="#93C5FD" font-size="10">・社内ルールと自動照合</text>
+                <path d="M260 105V150" stroke="#10B981" stroke-width="2"/>
+                <rect x="170" y="150" width="180" height="60" rx="6" fill="#F0FDF4" stroke="#86EFAC"/>
+                <text x="185" y="175" fill="#166534" font-size="11" font-weight="700">会計ソフトへ自動保存</text>
+                <text x="185" y="195" fill="#15803D" font-size="9">金額がずれた時だけ人に通知</text>
+              </svg>
+            </div>
+          </article>
 
-          <!-- サービス 2 -->
-          <div class="card service-card" style="border-top: 5px solid #6366f1;">
-            <span class="service-index-tag" style="color: #6366f1;">SERVICE 02</span>
-            <div class="service-category" style="color: #6366f1; font-weight: 700;">社内ナレッジ活用AI</div>
-            <h3 class="card-title">Bridge Brain</h3>
-            <p class="card-desc">
-              社内に蓄積された規程集、マニュアル、過去の議事録、提案資料などの膨大な非構造化データを安全に学習（RAG）。全社員が専属のアシスタントを持つような検索・資料作成体験を提供します。
-            </p>
-            <ul class="clean-feature-list">
-              <li>自然言語での高度な社内文書検索・要約</li>
-              <li>過去提案書からの新規提案骨子・スライド自動作成</li>
-              <li>法務・知財ガイドラインに基づくリスクスクリーニング</li>
-            </ul>
-            <div class="card-action">
-              <a href="services.html#bridge-brain" class="btn btn-outline" style="width: 100%; border-color: #6366f1; color: #6366f1;">詳細仕様・事例を見る</a>
+          <!-- サービス2 -->
+          <article class="service-row reverse fade-up">
+            <div class="service-text-content">
+              <span class="service-tag">Service 02 / 社内情報のお答え</span>
+              <h3 class="service-name">社内ルール・資料お答えAI</h3>
+              <p class="service-lead">
+                社内のマニュアルや過去の提案書をAIが記憶。質問への回答や資料の下書きを数秒で作成。
+              </p>
+              <ul class="service-features-list">
+                <li class="service-feature-item">
+                  <span class="feature-check">✔</span>
+                  <span><strong>対象業務：</strong>社内の問い合わせ対応（情シス・総務）、営業提案書の作成、ルール確認</span>
+                </li>
+                <li class="service-feature-item">
+                  <span class="feature-check">✔</span>
+                  <span><strong>安心の特長：</strong>役職ごとの閲覧権限に対応し、根拠となったページを必ず明示</span>
+                </li>
+                <li class="service-feature-item">
+                  <span class="feature-check">✔</span>
+                  <span><strong>期待できる効果：</strong>質問対応や資料探しの時間を <strong>70% 削減</strong></span>
+                </li>
+              </ul>
+              <a href="services.html#service2" class="btn btn-secondary">
+                サービス詳細を見る
+                <svg class="icon icon-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </a>
             </div>
-          </div>
+            <div class="service-visual-box">
+              <svg viewBox="0 0 400 240" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="240" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+                <rect x="24" y="24" width="352" height="48" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+                <text x="40" y="52" fill="#475569" font-size="11">質問: 「海外出張の申請手順を教えて」</text>
+                <path d="M200 72V100" stroke="#3B82F6" stroke-width="2"/>
+                <rect x="24" y="100" width="352" height="116" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+                <text x="40" y="125" fill="#1E3A8A" font-size="12" font-weight="700">回答（NextBridge AI）:</text>
+                <text x="40" y="148" fill="#1E40AF" font-size="10">出発3週間前までにワークフロー『海外渡航伺い』を起票してください。</text>
+                <rect x="40" y="165" width="220" height="24" rx="4" fill="#FFFFFF" stroke="#93C5FD"/>
+                <text x="50" y="181" fill="#2563EB" font-size="9">根拠: 社内旅費規程_最新版.pdf (P.12)</text>
+              </svg>
+            </div>
+          </article>
 
-          <!-- サービス 3 -->
-          <div class="card service-card" style="border-top: 5px solid #05a9e6;">
-            <span class="service-index-tag" style="color: #0284c7;">SERVICE 03</span>
-            <div class="service-category" style="color: #0284c7; font-weight: 700;">システム連携・ワークフロー自動化</div>
-            <h3 class="card-title">Bridge Connect</h3>
-            <p class="card-desc">
-              ERP、CRM、グループウェア、オンプレミスのレガシーシステムなど、分散した基幹システム同士をAPIおよびブラウザ操作（RPA+AI）で連携し、エンドツーエンドの業務自動化を実現します。
-            </p>
-            <ul class="clean-feature-list">
-              <li>SaaSと社内オンプレミス基幹システムの双方向連携</li>
-              <li>部門間を跨ぐ多段階承認・ステータス自動更新</li>
-              <li>システム障害検知と一次切り分けの自動化</li>
-            </ul>
-            <div class="card-action">
-              <a href="services.html#bridge-connect" class="btn btn-outline" style="width: 100%; border-color: #05a9e6; color: #05a9e6;">詳細仕様・事例を見る</a>
+          <!-- サービス3 -->
+          <article class="service-row fade-up">
+            <div class="service-text-content">
+              <span class="service-tag">Service 03 / システムの直結</span>
+              <h3 class="service-name">システム自動つなぎAI</h3>
+              <p class="service-lead">
+                営業ソフトと会計ソフトを直結。手作業のデータ貼り付けをなくし、全社をリアルタイム連動。
+              </p>
+              <ul class="service-features-list">
+                <li class="service-feature-item">
+                  <span class="feature-check">✔</span>
+                  <span><strong>対象業務：</strong>注文データの自動反映、顧客情報の全社共有、部署間のデータ引き継ぎ</span>
+                </li>
+                <li class="service-feature-item">
+                  <span class="feature-check">✔</span>
+                  <span><strong>安心の特長：</strong>注文や契約の瞬間に自動で同期し、エラー時も自動でやり直す安心設計</span>
+                </li>
+                <li class="service-feature-item">
+                  <span class="feature-check">✔</span>
+                  <span><strong>期待できる効果：</strong>手動の貼り付け作業とデータの時間ズレを <strong>ゼロ化</strong></span>
+                </li>
+              </ul>
+              <a href="services.html#service3" class="btn btn-secondary">
+                サービス詳細を見る
+                <svg class="icon icon-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </a>
             </div>
-          </div>
+            <!-- 直感的な業務フロー図解（ITや英語が苦手な人でも一瞬でわかる設計） -->
+            <div class="service-visual-box">
+              <svg viewBox="0 0 400 250" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- 背景パネル -->
+                <rect width="400" height="250" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+                
+                <!-- 上部タイトル帯 -->
+                <rect x="0" y="0" width="400" height="34" rx="8" fill="#F8FAFC"/>
+                <text x="14" y="22" fill="#1B2A4A" font-size="11" font-weight="800">【コピペ作業ゼロ】 1回入力すれば、全部勝手に連動！</text>
+                
+                <!-- 左：ステップ1（人がやるのは最初の1回だけ） -->
+                <rect x="14" y="46" width="104" height="142" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
+                <rect x="22" y="56" width="88" height="20" rx="4" fill="#3B82F6"/>
+                <text x="32" y="70" fill="#FFFFFF" font-size="9" font-weight="700">ステップ 1</text>
+                <text x="22" y="96" fill="#1E3A8A" font-size="11" font-weight="800">営業が注文を</text>
+                <text x="22" y="112" fill="#1E3A8A" font-size="11" font-weight="800">1回入力！</text>
+                <text x="22" y="136" fill="#64748B" font-size="8">（人の手作業は</text>
+                <text x="22" y="148" fill="#64748B" font-size="8">　これだけで終了）</text>
+                <rect x="22" y="160" width="88" height="18" rx="3" fill="#DBEAFE"/>
+                <text x="28" y="173" fill="#1D4ED8" font-size="8" font-weight="700">✔ 入力完了</text>
+
+                <!-- 中央：NextBridge AI が自動でお届け -->
+                <path d="M122 118 H148" stroke="#3B82F6" stroke-width="2.5" stroke-dasharray="4 2"/>
+                <polygon points="148,118 141,114 141,122" fill="#3B82F6"/>
+                
+                <rect x="150" y="66" width="94" height="102" rx="6" fill="#1B2A4A"/>
+                <text x="162" y="88" fill="#93C5FD" font-size="9" font-weight="700">NextBridge</text>
+                <text x="162" y="106" fill="#FFFFFF" font-size="11" font-weight="800">AIが自動で</text>
+                <text x="162" y="122" fill="#FFFFFF" font-size="11" font-weight="800">データお届け</text>
+                <rect x="158" y="136" width="78" height="22" rx="4" fill="#10B981"/>
+                <text x="165" y="151" fill="#FFFFFF" font-size="8" font-weight="700">手作業コピペ 0</text>
+
+                <!-- 中央から右への3本矢印 -->
+                <path d="M246 95 H262 V66 H272" stroke="#10B981" stroke-width="2"/>
+                <polygon points="272,66 266,62 266,70" fill="#10B981"/>
+
+                <path d="M246 118 H272" stroke="#10B981" stroke-width="2"/>
+                <polygon points="272,118 266,114 266,122" fill="#10B981"/>
+
+                <path d="M246 140 H262 V170 H272" stroke="#10B981" stroke-width="2"/>
+                <polygon points="272,170 266,166 266,174" fill="#10B981"/>
+
+                <!-- 右：勝手に終わる3つの仕事 -->
+                <rect x="274" y="46" width="112" height="42" rx="5" fill="#F0FDF4" stroke="#86EFAC"/>
+                <text x="282" y="64" fill="#166534" font-size="10" font-weight="800">① 請求書を自動作成</text>
+                <text x="282" y="79" fill="#15803D" font-size="8">PDFが勝手に完成！</text>
+
+                <rect x="274" y="98" width="112" height="42" rx="5" fill="#F0FDF4" stroke="#86EFAC"/>
+                <text x="282" y="116" fill="#166534" font-size="10" font-weight="800">② 会計ソフトへ記録</text>
+                <text x="282" y="131" fill="#15803D" font-size="8">金額が自動で入る！</text>
+
+                <rect x="274" y="150" width="112" height="42" rx="5" fill="#F0FDF4" stroke="#86EFAC"/>
+                <text x="282" y="168" fill="#166534" font-size="10" font-weight="800">③ チャットで完了報告</text>
+                <text x="282" y="183" fill="#15803D" font-size="8">担当者へ自動でお知らせ！</text>
+
+                <!-- 下部：まとめメッセージ -->
+                <rect x="14" y="200" width="372" height="36" rx="5" fill="#FFFBEB" stroke="#FDE68A"/>
+                <text x="24" y="222" fill="#92400E" font-size="9.5" font-weight="700">💡 「別のソフトを開いて貼り付ける作業」がゼロになります</text>
+              </svg>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ====================================================
-         6. 実績・数値セクション (デモ数値明記、見やすさ重視)
-         ==================================================== -->
-    <section class="section section-stats">
+    <!-- ======================================================================
+         5-6. 実績・数値セクション（仮データ明記）
+         ====================================================================== -->
+    <section class="section" aria-labelledby="stats-heading">
       <div class="container">
-        <div class="section-header" style="color: #ffffff;">
-          <div class="badge-pill mb-16" style="background: rgba(255,255,255,0.15); color: #ffffff; border-color: rgba(255,255,255,0.3);">
-            PROVEN RESULTS
-          </div>
-          <h2 class="section-title" style="color: #ffffff;">確かな伴走がもたらす、定量的インパクト</h2>
-          <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">
-            NextBridgeを導入いただいた企業様における実績データです。徹底した業務棚卸しと継続改善により、持続的な投資対効果を生み出しています。
+        <div class="section-header fade-up">
+          <span class="section-tag">Key Metrics</span>
+          <h2 id="stats-heading" class="section-title">確かな業務改善を示す指標</h2>
+          <p class="section-subtitle">
+            NextBridgeの導入支援により、多くのエンタープライズ企業で定着と劇的な工数削減が実証されています。
           </p>
         </div>
 
         <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-number">120<span class="unit">社以上</span></div>
-            <div class="stat-label">エンタープライズ導入支援数</div>
-            <div class="stat-desc">製造、金融、流通、ITなど東証プライム上場企業を中心とする支援実績（※デモ数値）</div>
+          <!-- 指標1 -->
+          <div class="stat-card fade-up">
+            <div class="stat-value"><span class="stat-count" data-target="120">0</span><span class="stat-unit">社+</span></div>
+            <div class="stat-label">導入企業実績</div>
+            <p class="stat-desc">製造・金融・流通をはじめとする大企業での採用実績</p>
           </div>
 
-          <div class="stat-card">
-            <div class="stat-number">3,840<span class="unit">時間/年</span></div>
-            <div class="stat-label">1部門あたりの平均削減工数</div>
-            <div class="stat-desc">定型処理の自動化により創出された、コア業務に充てられる時間（※デモ数値）</div>
+          <!-- 指標2 -->
+          <div class="stat-card fade-up">
+            <div class="stat-value"><span class="stat-count" data-target="68">0</span><span class="stat-unit">%</span></div>
+            <div class="stat-label">対象業務削減時間</div>
+            <p class="stat-desc">定型反復業務の自動化に伴う月間工数の平均削減率</p>
           </div>
 
-          <div class="stat-card">
-            <div class="stat-number">98.2<span class="unit">%</span></div>
+          <!-- 指標3 -->
+          <div class="stat-card fade-up">
+            <div class="stat-value"><span class="stat-count" data-target="99.2">0</span><span class="stat-unit">%</span></div>
             <div class="stat-label">年間継続利用率</div>
-            <div class="stat-desc">導入後の運用定着サポートと継続的なROI改善による高い満足度（※デモ数値）</div>
+            <p class="stat-desc">専任伴走サポートと運用改善による高い顧客満足度</p>
           </div>
 
-          <div class="stat-card">
-            <div class="stat-number">62<span class="unit">%</span></div>
-            <div class="stat-label">リードタイム短縮率</div>
-            <div class="stat-desc">見積発行や契約締結、一次返答など主要顧客プロセスの迅速化（※デモ数値）</div>
-          </div>
-        </div>
-        <div style="text-align: center; margin-top: 24px; font-size: 0.8rem; color: rgba(255,255,255,0.6);">
-          ※本セクションに記載の数値は架空の企業におけるデモ用の指標・想定効果データです。
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================
-         7. 導入事例・顧客の声 (年代・性別・業種を分けたリアルな口コミ)
-         ==================================================== -->
-    <section class="section" id="case-studies">
-      <div class="container">
-        <div class="section-header">
-          <div class="badge-pill mb-16">VOICES & CASES</div>
-          <h2 class="section-title">現場で奮闘するリーダーたちからの声</h2>
-          <p class="section-subtitle">
-            NextBridgeを導入し、現場の働き方変革を達成された各界のプロジェクトリーダーにお話を伺いました。
-          </p>
-        </div>
-
-        <div class="grid grid-3">
-          <!-- 事例 1: 大手精密電機メーカー 50代男性 -->
-          <div class="card testimonial-card">
-            <div class="testimonial-header">
-              <div class="user-avatar" style="background: linear-gradient(135deg, #1551a3, #05a9e6); color: #fff;">
-                TK
-              </div>
-              <div>
-                <div class="user-name">T.K 様（50代）</div>
-                <div class="user-meta">東証プライム上場 精密機器メーカー / DX推進本部 統括責任者</div>
-              </div>
-            </div>
-            <div class="testimonial-quote">
-              「ツールを渡されるだけでは絶対に失敗していた。現場に寄り添う伴走姿勢があったからこそ、保守的な工場部門でも定着しました。」
-            </div>
-            <div style="font-size: 0.85rem; color: var(--color-text-body); margin-bottom: 12px; line-height: 1.6;">
-              <strong>【導入前の課題】</strong><br>
-              国内外の拠点から届く多種多様な設計変更依頼と部材在庫データの照合に、毎月500時間以上の手作業が発生していた。<br><br>
-              <strong>【導入したソリューション】</strong><br>
-              Bridge Core ＋ Bridge Connect（図面・仕様書の自動解析と基幹SAPへのデータ自動反映）<br><br>
-              <strong>【導入後の成果】</strong><br>
-              照合作業の所要時間を82%削減。何より現場のシニア技術者が自らエージェントの設定改善を提案する文化が根付きました。
-            </div>
-            <div class="badge-pill" style="align-self: flex-start; font-size: 0.75rem; background: #e0f2fe; color: #0284c7;">
-              製造業 / 年間工数 4,200時間削減
-            </div>
-          </div>
-
-          <!-- 事例 2: メガバンク系金融グループ 30代女性 -->
-          <div class="card testimonial-card">
-            <div class="testimonial-header">
-              <div class="user-avatar" style="background: linear-gradient(135deg, #05a9e6, #38bdf8); color: #fff;">
-                MS
-              </div>
-              <div>
-                <div class="user-name">M.S 様（30代）</div>
-                <div class="user-meta">大手信託銀行グループ / 業務改革推進室 プロジェクトリーダー</div>
-              </div>
-            </div>
-            <div class="testimonial-quote">
-              「金融機関特有の厳格なセキュリティ要件をクリアし、属人化していた審査ナレッジの共有に成功しました。」
-            </div>
-            <div style="font-size: 0.85rem; color: var(--color-text-body); margin-bottom: 12px; line-height: 1.6;">
-              <strong>【導入前の課題】</strong><br>
-              融資審査やコンプライアンス規程が多岐にわたり、若手行員の検索・確認作業に時間がかかり、ベテラン社員への確認問い合わせが集中していた。<br><br>
-              <strong>【導入したソリューション】</strong><br>
-              Bridge Brain（厳格な閉域セキュア環境下での社内規定・過去審査例のAI検索＆アシスト）<br><br>
-              <strong>【導入後の成果】</strong><br>
-              行内からの規程問い合わせ対応時間を65%削減。ベテランのノウハウが自然言語で即座に引き出せるようになり、若手の育成期間も大幅に短縮。
-            </div>
-            <div class="badge-pill" style="align-self: flex-start; font-size: 0.75rem; background: #e0f2fe; color: #0284c7;">
-              金融・保険 / 社内問い合わせ 65%削減
-            </div>
-          </div>
-
-          <!-- 事例 3: 全国展開リテール流通 40代男性 -->
-          <div class="card testimonial-card">
-            <div class="testimonial-header">
-              <div class="user-avatar" style="background: linear-gradient(135deg, #223173, #1551a3); color: #fff;">
-                HN
-              </div>
-              <div>
-                <div class="user-name">H.N 様（40代）</div>
-                <div class="user-meta">全国展開リテールチェーン / カスタマーサクセス・CS統括責任者</div>
-              </div>
-            </div>
-            <div class="testimonial-quote">
-              「繁忙期のクレーム一次対応をAIが代行。オペレーターの心理的負担が劇的に軽減し、離職率も大きく改善しました。」
-            </div>
-            <div style="font-size: 0.85rem; color: var(--color-text-body); margin-bottom: 12px; line-height: 1.6;">
-              <strong>【導入前の課題】</strong><br>
-              セール時などの繁忙期にカスタマーセンターへの問い合わせが殺到し、応答率の低下と現場オペレーターの疲弊・早期離職が深刻化していた。<br><br>
-              <strong>【導入したソリューション】</strong><br>
-              Bridge Core（配送状況照会・返品受付の自律型AIエージェントによる自動完了化）<br><br>
-              <strong>【導入後の成果】</strong><br>
-              夜間・休日の問い合わせを100%即時解決。人間が対応すべき高難度の相談に専任スタッフを集中させることができ、CS顧客満足度が歴代最高を記録。
-            </div>
-            <div class="badge-pill" style="align-self: flex-start; font-size: 0.75rem; background: #e0f2fe; color: #0284c7;">
-              流通・小売 / 即時回答率 88%達成
-            </div>
+          <!-- 指標4 -->
+          <div class="stat-card fade-up">
+            <div class="stat-value"><span class="stat-count" data-target="2.4">0</span><span class="stat-unit">週</span></div>
+            <div class="stat-label">改善サイクル平均</div>
+            <p class="stat-desc">現場からの改修要望に対する迅速なチューニング反映速度</p>
           </div>
         </div>
-        <p style="text-align: center; font-size: 0.75rem; color: var(--color-text-muted); margin-top: 16px;">
-          ※掲載している事例・コメントは、具体的なユースケースを説明するための架空のデモ事例です。
+
+        <!-- 架空企業デモ用の注記（コンプライアンス順守） -->
+        <p class="stats-disclaimer">
+          ※上記数値は、コーポレートサイト制作デモ用の想定モデル値（シミュレーションデータ）です。実在する企業の実績と誤認されないよう明記しております。
         </p>
       </div>
     </section>
 
-    <!-- ====================================================
-         8. 導入支援の流れ (ゼロからの伴走プロセス)
-         ==================================================== -->
-    <section class="section section-gray">
+    <!-- ======================================================================
+         5-7. 導入事例・顧客の声（3件）
+         ====================================================================== -->
+    <section class="section section-bg-light" id="cases" aria-labelledby="cases-heading">
       <div class="container">
-        <div class="section-header">
-          <div class="badge-pill mb-16">ONBOARDING PROCESS</div>
-          <h2 class="section-title">ご相談から成果創出までのタイムライン</h2>
+        <div class="section-header fade-up">
+          <span class="section-tag">Case Studies</span>
+          <h2 id="cases-heading" class="section-title">エンタープライズ企業での導入事例</h2>
           <p class="section-subtitle">
-            「何から相談すればよいか分からない」という状態でも全く問題ありません。平均2〜3ヶ月で現場定着と初期ROIの創出を実現します。
+            業務のブラックボックス化に悩んでいた大企業各社が、どのように業務改革を成功させたのかをご紹介します。
           </p>
         </div>
 
-        <div style="max-width: 860px; margin: 0 auto; background: var(--color-bg-card); border-radius: 16px; border: 1px solid var(--color-border); padding: 32px 40px; box-shadow: var(--shadow-sm);">
-          <div style="display: flex; gap: 24px; margin-bottom: 28px; position: relative;">
-            <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--color-primary-light); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">1</div>
-            <div>
-              <h3 style="font-size: 1.1rem; margin-bottom: 6px;">無料相談・ヒアリング（1〜2週間）</h3>
-              <p style="font-size: 0.9rem; color: var(--color-text-body); margin: 0;">
-                現在の業務課題や目指す姿を専任コンサルタントがお伺いします。この段階では仕様が決まっていなくても、現場の困りごとをざっくばらんにお話しいただけます。
-              </p>
+        <div class="case-studies-grid">
+          <!-- 事例1: 製造業 -->
+          <article class="case-card fade-up">
+            <div class="case-card-header">
+              <span class="case-industry-tag">東証プライム / 精密機械メーカー</span>
+              <h3 class="case-client-name">技術問い合わせ対応の自律化</h3>
             </div>
-          </div>
+            <div class="case-card-body">
+              <div>
+                <div class="case-block-label">導入前の課題</div>
+                <p class="case-block-content">数十万ページの設計書・マニュアル検索が属人化し、回答に1件あたり平均3日を要していた。</p>
+              </div>
+              <div class="case-results-box">
+                <div class="case-block-label">導入成果</div>
+                <div class="case-result-highlight">回答工数 72% 削減</div>
+                <p class="case-block-content" style="margin-top:4px;">即時回答率85%達成。技術者が研究開発に専念できるように。</p>
+              </div>
+            </div>
+          </article>
 
-          <div style="display: flex; gap: 24px; margin-bottom: 28px;">
-            <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--color-primary-light); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">2</div>
-            <div>
-              <h3 style="font-size: 1.1rem; margin-bottom: 6px;">業務棚卸し・AI適合度診断（2〜3週間）</h3>
-              <p style="font-size: 0.9rem; color: var(--color-text-body); margin: 0;">
-                業務プロセスの可視化を行い、「AI化による費用対効果（ROI）」「セキュリティリスク」を総合的に診断。最も効果が出やすいパイロット対象業務を選定します。
-              </p>
+          <!-- 事例2: 金融・保険 -->
+          <article class="case-card fade-up">
+            <div class="case-card-header">
+              <span class="case-industry-tag">大手損害保険グループ</span>
+              <h3 class="case-client-name">契約データ突合・審査の自動化</h3>
             </div>
-          </div>
+            <div class="case-card-body">
+              <div>
+                <div class="case-block-label">導入前の課題</div>
+                <p class="case-block-content">契約書類と基幹データの目視突合に月2,500時間以上が費やされ、繁忙期の残業が常態化。</p>
+              </div>
+              <div class="case-results-box">
+                <div class="case-block-label">導入成果</div>
+                <div class="case-result-highlight">月間 1,800時間 削減</div>
+                <p class="case-block-content" style="margin-top:4px;">突合作業の92%が無人化。手作業による入力ミスがゼロに。</p>
+              </div>
+            </div>
+          </article>
 
-          <div style="display: flex; gap: 24px; margin-bottom: 28px;">
-            <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--color-primary-light); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">3</div>
-            <div>
-              <h3 style="font-size: 1.1rem; margin-bottom: 6px;">プロトタイプ構築・PoC検証（3〜4週間）</h3>
-              <p style="font-size: 0.9rem; color: var(--color-text-body); margin: 0;">
-                貴社専用のプロトタイプを構築し、パイロット部門の限られた実業務でテスト。現場の担当者からのフィードバックを受けて精度を高めます。
-              </p>
+          <!-- 事例3: 流通・小売 -->
+          <article class="case-card fade-up">
+            <div class="case-card-header">
+              <span class="case-industry-tag">全国展開 総合小売チェーン</span>
+              <h3 class="case-client-name">店舗ナレッジ共有・指示系統の迅速化</h3>
             </div>
-          </div>
+            <div class="case-card-body">
+              <div>
+                <div class="case-block-label">導入前の課題</div>
+                <p class="case-block-content">全国800店舗からの本部問い合わせが電話・メールに偏重し、SV（統括）の業務が逼迫。</p>
+              </div>
+              <div class="case-results-box">
+                <div class="case-block-label">導入成果</div>
+                <div class="case-result-highlight">研修期間を 50% 短縮</div>
+                <p class="case-block-content" style="margin-top:4px;">タブレットから直感検索可能に。現場自己解決率が90%に向上。</p>
+              </div>
+            </div>
+          </article>
+        </div>
 
-          <div style="display: flex; gap: 24px;">
-            <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--color-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">4</div>
-            <div>
-              <h3 style="font-size: 1.1rem; margin-bottom: 6px;">本番導入・定着支援・他部署展開（継続伴走）</h3>
-              <p style="font-size: 0.9rem; color: var(--color-text-body); margin: 0;">
-                マニュアル整備と社内ハンズオン説明会を実施。稼働後は定期ミーティングにて削減効果を報告し、追加の自動化対象業務へ横展開を進めます。
-              </p>
-            </div>
+        <p class="stats-disclaimer">
+          ※本事例は、導入効果をイメージいただくための架空モデル事例です。
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5-8. 導入後の伴走コミットメント
+         ====================================================================== -->
+    <section class="section" aria-labelledby="flow-heading">
+      <div class="container">
+        <div class="section-header fade-up">
+          <span class="section-tag">Continuous Support</span>
+          <h2 id="flow-heading" class="section-title">納品で終わらせない、3つの伴走コミットメント</h2>
+          <p class="section-subtitle">
+            専任エンジニアが毎月運用状況をモニタリングし、現場の業務変化に合わせてAIを成長させ続けます。
+          </p>
+        </div>
+
+        <div class="problems-grid problems-grid-3">
+          <div class="problem-card fade-up">
+            <span class="problem-number" style="background:#EFF6FF; color:#2563EB;">Commitment 01</span>
+            <h3 class="problem-card-title">月次チューニング・精度向上</h3>
+            <p class="problem-card-desc">運用ログを分析し、例外処理や失敗パターンのプロンプト・推論チェーンを毎月最適化。</p>
+          </div>
+          <div class="problem-card fade-up">
+            <span class="problem-number" style="background:#EFF6FF; color:#2563EB;">Commitment 02</span>
+            <h3 class="problem-card-title">新業務・追加システム連携</h3>
+            <p class="problem-card-desc">部署内の他業務への展開や、新しいSaaS・社内ツールの導入時にも即座にコネクタを拡張。</p>
+          </div>
+          <div class="problem-card fade-up">
+            <span class="problem-number" style="background:#EFF6FF; color:#2563EB;">Commitment 03</span>
+            <h3 class="problem-card-title">ROIレポート＆経営報告支援</h3>
+            <p class="problem-card-desc">削減時間、コスト削減効果、利用率を定量レポート化。経営陣へのDX成果報告を支援。</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ====================================================
-         9. ニュース・プレスリリース
-         ==================================================== -->
-    <section class="section">
+    <!-- ======================================================================
+         5-9. ニュース・プレスリリース
+         ====================================================================== -->
+    <section class="section section-bg-light" aria-labelledby="news-heading">
       <div class="container">
-        <div class="section-header">
-          <div class="badge-pill mb-16">NEWS & INSIGHTS</div>
-          <h2 class="section-title">お知らせ・最新情報</h2>
-          <p class="section-subtitle">
-            NextBridgeのサービスアップデート、セミナー登壇、企業情報をお届けします。
-          </p>
+        <div class="section-header fade-up">
+          <span class="section-tag">News & Topics</span>
+          <h2 id="news-heading" class="section-title">お知らせ・プレスリリース</h2>
         </div>
 
         <div class="news-list">
-          <article class="news-item">
-            <span class="news-date">2026.10.15</span>
-            <span class="news-tag">プレスリリース</span>
-            <a href="#" class="news-title">エンタープライズ向け自律型AIエージェント基盤「Bridge Core 2.0」を正式提供開始</a>
+          <article class="news-item fade-up">
+            <time class="news-date" datetime="2026-10-15">2026.10.15</time>
+            <span class="news-category press">プレスリリース</span>
+            <a href="#" class="news-item-title">エンタープライズ向け自律型AIエージェントプラットフォーム「NextBridge V3.2」を正式リリース</a>
           </article>
-          <article class="news-item">
-            <span class="news-date">2026.09.28</span>
-            <span class="news-tag">セミナー</span>
-            <a href="#" class="news-title">【11/12開催】大手製造・金融のDX推進リーダーが語る「失敗しない業務自動化AIの定着術」</a>
+          <article class="news-item fade-up">
+            <time class="news-date" datetime="2026-09-28">2026.09.28</time>
+            <span class="news-category">お知らせ</span>
+            <a href="#" class="news-item-title">情報セキュリティマネジメントの国際規格「ISO/IEC 27001」認証を取得いたしました</a>
           </article>
-          <article class="news-item">
-            <span class="news-date">2026.09.05</span>
-            <span class="news-tag">セキュリティ</span>
-            <a href="#" class="news-title">情報セキュリティマネジメントの国際規格「ISO/IEC 27001」認証を取得</a>
+          <article class="news-item fade-up">
+            <time class="news-date" datetime="2026-09-10">2026.09.10</time>
+            <span class="news-category">イベント</span>
+            <a href="#" class="news-item-title">【11/12開催オンラインセミナー】大企業DXの成否を分ける「AIエージェント運用の実務と定着の勘所」</a>
           </article>
-          <article class="news-item">
-            <span class="news-date">2026.08.18</span>
-            <span class="news-tag">採用</span>
-            <a href="recruit.html" class="news-title">事業拡大に伴い、AIソリューションアーキテクトおよびDXコンサルタントを積極採用中</a>
+          <article class="news-item fade-up">
+            <time class="news-date" datetime="2026-08-20">2026.08.20</time>
+            <span class="news-category press">プレスリリース</span>
+            <a href="#" class="news-item-title">大手製造業における社内ナレッジ統合AIの導入事例レポートを公開しました</a>
           </article>
         </div>
-        <p style="text-align: center; font-size: 0.75rem; color: var(--color-text-muted); margin-top: 16px;">
-          ※掲載のニュースはデモ用の架空情報です。
-        </p>
       </div>
     </section>
 
-    <!-- ====================================================
-         10. 採用プレビューセクション
-         ==================================================== -->
-    <section class="section section-gray">
+    <!-- ======================================================================
+         5-10. 採用セクション（法人導線を邪魔しない洗練された配置）
+         ====================================================================== -->
+    <section class="section" aria-labelledby="careers-heading">
       <div class="container">
-        <div style="background: var(--color-bg-card); border-radius: 16px; border: 1px solid var(--color-border); padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+        <div class="careers-banner fade-up">
           <div>
-            <div class="badge-pill mb-16">CAREERS</div>
-            <h2 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 16px; color: var(--color-primary-dark);">
-              AIの先端技術を、<br>社会を支える大企業の現場変革へ。
-            </h2>
-            <p style="color: var(--color-text-body); line-height: 1.7; margin-bottom: 24px;">
-              私たちは、モデルの精度を追求するだけでなく、「現場で本当に使われ、顧客の働き方を変える」ことに情熱を注ぐチームです。ビジネスの最前線でAIの社会実装を牽引する仲間を募集しています。
+            <span class="section-tag" style="background: rgba(59, 130, 246, 0.2); color: #93C5FD;">We Are Hiring</span>
+            <h2 id="careers-heading" class="careers-banner-title">先端AI技術で、日本の大企業の現場を変革する。</h2>
+            <p class="careers-banner-desc">
+              NextBridgeでは、モデルの研究開発だけでなく、実際の企業課題の現場に深く入り込み、本物のビジネスインパクトを生み出すエンジニア・PM・コンサルタントを募集しています。
             </p>
-            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-              <a href="recruit.html" class="btn btn-primary">採用情報・募集職種を見る</a>
-              <a href="contact.html" class="btn btn-outline">カジュアル面談を申し込む</a>
-            </div>
           </div>
-          <div style="background: var(--color-bg-body); border-radius: 12px; padding: 24px; border: 1px solid var(--color-border);">
-            <h4 style="font-size: 1rem; margin-bottom: 16px; color: var(--color-primary);">NextBridgeで働く魅力</h4>
-            <ul class="clean-feature-list" style="margin: 0;">
-              <li>東証プライム上場企業の基幹業務変革に上流から参画</li>
-              <li>フルスタックAIエンジニアとコンサルタントがフラットに協働</li>
-              <li>フレックスタイム制・リモートワークハイブリッド勤務</li>
-              <li>最新LLM APIや研究ツールの利用費全額サポート</li>
-            </ul>
+          <div class="careers-banner-action">
+            <a href="careers.html" class="btn btn-outline-white btn-lg">
+              採用情報を見る
+              <svg class="icon icon-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ====================================================
-         11. 最終CTA (Call to Action / 行動喚起セクション)
-         ==================================================== -->
-    <section class="section section-cta">
-      <div class="container" style="text-align: center;">
-        <h2 class="cta-title">まずは、貴社の業務課題をお聞かせください</h2>
+    <!-- ======================================================================
+         5-11. 最終CTAセクション（問い合わせへの強力な導線）
+         ====================================================================== -->
+    <section class="cta-section" aria-labelledby="cta-heading">
+      <div class="container">
+        <h2 id="cta-heading" class="cta-title">AI導入の、その先まで。</h2>
         <p class="cta-subtitle">
-          「自社のこの業務はAIで自動化できるか？」「概算の費用感や期間を知りたい」など、<br>
-          どのようなご相談でも専任のDXコンサルタントが丁寧にお答えします。
+          「自社の業務でも適用できるか」「どれくらいの削減効果が見込めるか」など、どのような段階でもお気軽にご相談ください。専門チームが丁寧にご案内します。
         </p>
-        <div class="cta-actions">
-          <a href="contact.html" class="btn btn-cta-white btn-lg">
-            AI導入について無料相談する
+        <div class="cta-buttons">
+          <a href="contact.html" class="btn btn-primary btn-lg">
+            AI導入について相談する（無料）
+            <svg class="icon icon-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
           </a>
-          <a href="contact.html?type=download" class="btn btn-cta-outline btn-lg">
-            サービス紹介資料をダウンロード
+          <a href="contact.html?type=doc" class="btn btn-outline-white btn-lg btn-download-doc">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            サービス資料をダウンロード
           </a>
         </div>
-        <p style="margin-top: 20px; font-size: 0.85rem; color: rgba(255,255,255,0.85);">
-          ※通常2営業日以内に専任コンサルタントよりご連絡いたします。無理な営業は一切いたしません。
-        </p>
       </div>
     </section>
   </main>
 
-  <!-- ====================================================
+  <!-- ======================================================================
        共通フッター
-       ==================================================== -->
-  <footer class="site-footer">
+       ====================================================================== -->
+  <footer class="site-footer" role="contentinfo">
     <div class="container">
-      <div class="footer-grid">
+      <div class="footer-top">
+        <!-- 企業概要・ブランド紹介 -->
         <div class="footer-brand">
           <a href="index.html" class="footer-logo">
-            <span class="logo-symbol">NB</span> NextBridge
+            <svg viewBox="0 0 36 36" fill="none" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="8" fill="#1E293B"/>
+              <path d="M10 26V10L18 20L26 10V26" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="18" cy="20" r="3" fill="#60A5FA"/>
+            </svg>
+            <span>NextBridge</span>
           </a>
           <p class="footer-desc">
-            NextBridgeは、大企業・エンタープライズの現場に寄り添うAIエージェント伴走パートナーです。業務分析から設計、導入、定着までを一貫支援します。
+            NextBridgeは、AIエージェントの導入から運用改善までを一貫支援するB2Bテクノロジー企業です。企業の働き方を変革し、確かなビジネス成果を創出します。
           </p>
         </div>
 
-        <div>
-          <h4 class="footer-heading">サービス</h4>
+        <!-- サービスリンク -->
+        <div class="footer-nav-col">
+          <h3 class="footer-nav-title">サービス</h3>
           <ul class="footer-nav-list">
-            <li><a href="services.html#bridge-core">Bridge Core（業務自動化AI）</a></li>
-            <li><a href="services.html#bridge-brain">Bridge Brain（社内ナレッジAI）</a></li>
-            <li><a href="services.html#bridge-connect">Bridge Connect（システム連携）</a></li>
-            <li><a href="services.html#faq">よくあるご質問（FAQ）</a></li>
+            <li><a href="services.html#service1" class="footer-nav-link">業務自動化AIエージェント</a></li>
+            <li><a href="services.html#service2" class="footer-nav-link">社内ナレッジ活用AI</a></li>
+            <li><a href="services.html#service3" class="footer-nav-link">システム連携・フロー自動化</a></li>
+            <li><a href="services.html#pricing" class="footer-nav-link">導入・伴走支援プラン</a></li>
           </ul>
         </div>
 
-        <div>
-          <h4 class="footer-heading">企業・採用</h4>
+        <!-- 企業情報リンク -->
+        <div class="footer-nav-col">
+          <h3 class="footer-nav-title">企業情報</h3>
           <ul class="footer-nav-list">
-            <li><a href="company.html">会社概要</a></li>
-            <li><a href="company.html#message">代表メッセージ</a></li>
-            <li><a href="company.html#security">セキュリティ方針</a></li>
-            <li><a href="recruit.html">採用情報</a></li>
+            <li><a href="company.html" class="footer-nav-link">会社概要・代表挨拶</a></li>
+            <li><a href="company.html#mission" class="footer-nav-link">ミッション・価値観</a></li>
+            <li><a href="careers.html" class="footer-nav-link">採用情報</a></li>
+            <li><a href="index.html#cases" class="footer-nav-link">導入事例</a></li>
           </ul>
         </div>
 
-        <div>
-          <h4 class="footer-heading">お問い合わせ</h4>
+        <!-- お問い合わせ・規約リンク -->
+        <div class="footer-nav-col">
+          <h3 class="footer-nav-title">サポート・お問い合わせ</h3>
           <ul class="footer-nav-list">
-            <li><a href="contact.html">AI導入に関するご相談</a></li>
-            <li><a href="contact.html?type=download">サービス資料ダウンロード</a></li>
-            <li><a href="contact.html?type=partner">パートナー提携について</a></li>
-            <li><a href="contact.html">プライバシーポリシー</a></li>
+            <li><a href="contact.html" class="footer-nav-link">AI導入のご相談</a></li>
+            <li><a href="contact.html?type=doc" class="footer-nav-link btn-download-doc">サービス資料請求</a></li>
+            <li><a href="privacy.html" class="footer-nav-link">プライバシーポリシー</a></li>
+            <li><a href="privacy.html#security" class="footer-nav-link">情報セキュリティ基本方針</a></li>
           </ul>
         </div>
       </div>
 
+      <!-- フッター最下部（コピーライト等） -->
       <div class="footer-bottom">
-        <p>&copy; 2026 NextBridge Inc. All rights reserved. （本サイトは架空企業の制作デモです）</p>
+        <p class="copyright">&copy; 2026 NextBridge Inc. All rights reserved. (Demo Corporate Site)</p>
+        <div class="footer-legal-links">
+          <a href="privacy.html" class="footer-legal-link">プライバシーポリシー</a>
+          <a href="privacy.html#security" class="footer-legal-link">セキュリティ基本方針</a>
+          <span class="footer-legal-link" style="opacity: 0.6;">X (Twitter)</span>
+          <span class="footer-legal-link" style="opacity: 0.6;">LinkedIn</span>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- メインスクリプト -->
+  <!-- スクリプト読み込み -->
   <script src="js/main.js"></script>
 </body>
 </html>
